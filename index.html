@@ -5,7 +5,7 @@
 .board{position:sticky;top:6px;z-index:2;box-shadow:0 3px 14px #1735290d}
 .board canvas{max-height:36vh;width:auto;max-width:100%;margin:auto}
 @media(max-height:490px){.board small{font-size:8px}.board button{font-size:11px;padding:5px}}
-</style><style>#dock,.phoneOnly{display:none}
+ .thumb .viewPhoto{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;color:inherit}.dark .thumb img{filter:none}.thumb .viewPhoto span,.thumb .save{position:absolute;background:#081411dd;color:white}.thumb .viewPhoto span{left:4px;bottom:4px;border-radius:6px;padding:2px 5px;font-size:11px}.thumb .save{right:3px;top:3px;border-radius:50%;padding:0;width:36px;height:36px;min-height:36px;font-size:20px}.thumb .save[aria-pressed=true]{color:#ffd067}#pictures figure{margin:10px 0 18px}#pictures img{width:100%;max-height:52vh;object-fit:contain}#pictures figcaption{font-size:13px;overflow-wrap:anywhere}#photoBox{max-height:90dvh;overflow:auto}#photoBox .row{position:sticky;top:0;background:#101a16;z-index:1}</style><style>#dock,.phoneOnly{display:none}
 input[type=range]{display:block;margin:3px 0;height:44px;touch-action:pan-y}
 .control>label{display:flex;justify-content:space-between;align-items:center;gap:4px}
 .control output{font-weight:400;font-size:13px;color:#53736b}
@@ -385,7 +385,7 @@ header #birdToggle{display:flex;align-items:center;justify-content:center;gap:0}
 <div class=wrap id=paints><button type=button id=rgbToggle title="Custom RGB colour" aria-label="Custom RGB colour" aria-controls=rgbPanel aria-expanded=false onclick="toggleRGB()"><span class=colourWheel aria-hidden=true></span></button></div>
 <div id=rgbPanel hidden><div class=rgbHead><span id=rgbSample></span><div><b id=rgbValue></b><span id=rgbFamily class=muted></span></div></div><div id=spectrum><canvas id=hues width=300 height=300 tabindex=0 aria-label="Colour square. Arrow keys change hue and lightness"></canvas><span id=cursorRing></span></div><div id=fine><label>Red<input type=number aria-label="Red" inputmode=numeric min=0 max=255 oninput="rgbChange()" onchange="this.value=Math.min(255,Math.max(0,Math.round(+this.value)))"></label><label>Green<input type=number aria-label="Green" inputmode=numeric min=0 max=255 oninput="rgbChange()" onchange="this.value=Math.min(255,Math.max(0,Math.round(+this.value)))"></label><label>Blue<input type=number aria-label="Blue" inputmode=numeric min=0 max=255 oninput="rgbChange()" onchange="this.value=Math.min(255,Math.max(0,Math.round(+this.value)))"></label></div><button class=primary onclick="applyRGB()">Add colour</button></div><div class=pickerFooter><button type=button onclick="picker.close()">Close</button></div></dialog>
 <dialog id=callBox aria-labelledby=callName><div class=row><h3 id=callName></h3><button onclick="callBox.close()">Close</button></div><p id=callCredit></p><audio id=callAudio controls preload=none></audio><p id=callMessage role=status></p><div class=callLinks><a id=callSource target=_blank rel=noopener></a><a id=callLicence target=_blank rel=noopener></a></div></dialog>
-<dialog id=photoBox><div class=row><h3 id=photoName></h3><button onclick="photoBox.close()">Close</button></div><img id=largePhoto alt=""><p id=credit></p><a target=_blank id=sourceLink>Photo source ↗</a></dialog>
+<dialog id=photoBox><div class=row><h3 id=photoName></h3><button onclick="photoBox.close()">Close</button></div><div id=pictures></div><a target=_blank rel=noopener id=sourceLink>Photo source ↗</a></dialog>
 <script>
 const groups={p:'Perching / ground',f:'Finch-like',q:'Tree climber or kingfisher',i:'Swift / swallow',r:'Raptor / owl',a:'Wader',h:'Heron / crane',d:'Swimming bird',g:'Goose / swan',t:'Gull / tern',s:'Other seabird'}
 const habitats={j:'Garden / town',w:'Woodland',o:'Open country',l:'Fresh water',r:'Reedbed',m:'Mudflat',c:'Coast / sea',u:'Upland'}
@@ -1395,13 +1395,112 @@ function saveBird(i){
  document.querySelectorAll('[data-save="'+i+'"]').forEach(b=>{b.querySelector('span').textContent=seen.has(n)?'★':'☆';b.setAttribute('aria-pressed',seen.has(n))})
  if(!names.hidden&&areaFilter.value==='saved')catalog()
 }
-function miniature(p){
- const f=i=>palette[p.c[i][0]]
- return `<svg aria-hidden="true" viewBox="0 0 120 120" style="width:100%;height:auto"><path d="M5 102Q54 96 116 102" stroke="#758882" stroke-width="4"/><path d="M46 78L41 99H32M61 77L57 100H49" fill="none" stroke="${f(10)}" stroke-width="3"/><path d="M66 64L116 90L111 97L65 77" fill="${f(8)}"/><path d="M21 46Q17 7 52 27L88 76Q36 107 21 46" fill="${f(4)}"/><circle cx="38" cy="40" r="20" fill="${f(0)}"/><path d="M19 41Q36 34 47 53L55 72Q21 78 19 41" fill="${f(3)}"/><path d="M41 48Q66 33 94 78Q38 76 41 48" fill="${f(6)}" stroke="#ffffff42"/><path d="M21 38L3 44L21 46Z" fill="${f(9)}"/><circle cx="30" cy="34" r="4" fill="#111" stroke="white"/></svg>`
+
+const latin=["Stercorarius parasiticus","Sterna paradisaea","Recurvirostra avosetta","Puffinus mauretanicus","Limosa lapponica","Tyto alba","Branta leucopsis","Panurus biarmicus","Cygnus columbianus bewickii","Botaurus stellaris","Lyrurus tetrix","Cepphus grylle","Phoenicurus ochruros","Cygnus atratus","Chlidonias niger","Chroicocephalus ridibundus","Podiceps nigricollis","Limosa limosa","Gavia arctica","Himantopus himantopus","Turdus merula","Sylvia atricapilla","Cyanistes caeruleus","Fringilla montifringilla","Branta bernicla","Pyrrhula pyrrhula","Buteo buteo","Branta canadensis","Tetrao urogallus","Corvus corone","Larus cachinnans","Bubulcus ibis","Cettia cetti","Fringilla coelebs","Phylloscopus collybita","Pyrrhocorax pyrrhocorax","Emberiza cirlus","Periparus ater","Streptopelia decaocto","Loxia curvirostra","Larus canus","Actitis hypoleucos","Melanitta nigra","Sterna hirundo","Fulica atra","Phalacrocorax carbo","Emberiza calandra","Crex crex","Calonectris borealis","Grus grus","Lophophanes cristatus","Cuculus canorus","Numenius arquata","Calidris ferruginea","Curruca undata","Cinclus cinclus","Charadrius morinellus","Calidris alpina","Prunella modularis","Alopochen aegyptiaca","Somateria mollissima","Turdus pilaris","Regulus ignicapilla","Fulmarus glacialis","Mareca strepera","Morus bassanus","Sylvia borin","Spatula querquedula","Larus hyperboreus","Regulus regulus","Aquila chrysaetos","Oriolus oriolus","Pluvialis apricaria","Bucephala clangula","Carduelis carduelis","Mergus merganser","Accipiter gentilis","Locustella naevia","Larus marinus","Podiceps cristatus","Lanius excubitor","Gavia immer","Stercorarius skua","Dendrocopos major","Parus major","Ardea alba","Tringa ochropus","Picus viridis","Chloris chloris","Tringa nebularia","Ardea cinerea","Perdix perdix","Phalaropus fulicarius","Pluvialis squatarola","Motacilla cinerea","Anser anser","Uria aalge","Coccothraustes coccothraustes","Circus cyaneus","Larus argentatus","Falco subbuteo","Pernis apivorus","Corvus cornix","Delichon urbicum","Passer domesticus","Larus glaucoides","Pavo cristatus","Lymnocryptes minimus","Coloeus monedula","Garrulus glandarius","Falco tinnunculus","Alcedo atthis","Rissa tridactyla","Calidris canutus","Calcarius lapponicus","Vanellus vanellus","Oceanodroma leucorhoa","Larus fuscus","Dryobates minor","Curruca curruca","Linaria cannabina","Alle alle","Egretta garzetta","Tachybaptus ruficollis","Hydrocoloeus minutus","Athene noctua","Charadrius dubius","Calidris minuta","Sternula albifrons","Asio otus","Clangula hyemalis","Stercorarius longicaudus","Aegithalos caudatus","Pica pica","Anas platyrhynchos","Aix galericulata","Puffinus puffinus","Circus aeruginosus","Poecile palustris","Anthus pratensis","Ichthyaetus melanocephalus","Falco columbarius","Turdus viscivorus","Gallinula chloropus","Cygnus olor","Luscinia megarhynchos","Caprimulgus europaeus","Sitta europaea","Pandion haliaetus","Haematopus ostralegus","Falco peregrinus","Phasianus colchicus","Ficedula hypoleuca","Motacilla alba","Anser brachyrhynchus","Anas acuta","Aythya ferina","Stercorarius pomarinus","Lagopus muta","Fratercula arctica","Calidris maritima","Coturnix coturnix","Corvus corax","Alca torda","Lagopus lagopus scotica","Milvus milvus","Mergus serrator","Netta rufina","Alectoris rufa","Podiceps grisegena","Phalaropus lobatus","Gavia stellata","Acanthis flammea","Tringa totanus","Phoenicurus phoenicurus","Turdus iliacus","Emberiza schoeniclus","Acrocephalus scirpaceus","Turdus torquatus","Psittacula krameri","Charadrius hiaticula","Erithacus rubecula","Columba livia","Anthus petrosus","Corvus frugilegus","Sterna dougallii","Buteo lagopus","Calidris pugnax","Xema sabini","Riparia riparia","Calidris alba","Thalasseus sandvicensis","Aythya marila","Loxia scotica","Acrocephalus schoenobaenus","Gulosus aristotelis","Tadorna tadorna","Eremophila alpestris","Asio flammeus","Spatula clypeata","Spinus spinus","Alauda arvensis","Podiceps auritus","Mergellus albellus","Gallinago gallinago","Plectrophenax nivalis","Turdus philomelos","Ardenna grisea","Accipiter nisus","Platalea leucorodia","Porzana porzana","Muscicapa striata","Tringa erythropus","Sturnus vulgaris","Columba oenas","Burhinus oedicnemus","Saxicola rubicola","Hydrobates pelagicus","Hirundo rustica","Apus apus","Anser fabalis","Strix aluco","Anas crecca","Calidris temminckii","Anthus trivialis","Passer montanus","Certhia familiaris","Aythya fuligula","Anser serrirostris","Arenaria interpres","Streptopelia turtur","Linaria flavirostris","Melanitta fusca","Anthus spinoletta","Rallus aquaticus","Bombycilla garrulus","Oenanthe oenanthe","Numenius phaeopus","Saxicola rubetra","Anser albifrons","Haliaeetus albicilla","Curruca communis","Cygnus cygnus","Mareca penelope","Poecile montanus","Phylloscopus trochilus","Tringa glareola","Phylloscopus sibilatrix","Scolopax rusticola","Lullula arborea","Columba palumbus","Troglodytes troglodytes","Jynx torquilla","Motacilla flava","Larus michahellis","Emberiza citrinella"], selectedFiles={"7":["File:Panurus biarmicus -Oare Marshes, Kent, England -male-8 (4).jpg",null],"12":[null,"File:Phoenicurus ochruros - female.jpg"],"20":["File:Blackbird - Turdus merula - Male.jpg","File:Female Turdus Merula.jpg"],"21":["File:Sylvia atricapilla (male).JPG","File:Sylvia atricapilla female in Aveyron (12).jpg"],"23":["File:Fringilla montifringilla male.JPG","File:Fringilla montifringilla -Poland -female-8.jpg"],"25":[null,"File:Pyrrhula pyrrhula female 1.jpg"],"28":[null,"File:Tetrao urogallus -Bayerischer Wald, Europe -female-8a (4).jpg"],"33":["File:Fringilla coelebs male.jpg","File:Chaffinch - Fringilla coelebs (Female).jpg"],"36":["File:Emberiza cirlus male.jpg",null],"39":["File:Loxia curvirostra (male).jpg",null],"60":[null,"File:Somateria mollissima -on land -female-8.jpg"],"64":[null,null],"67":[null,null],"73":["File:Bucephala clangula male.jpg","File:Common Goldeneye (Bucephala clangula)- female.jpg"],"75":["File:Mergus merganser merganser (male).jpg","File:Mergus merganser female.JPG"],"83":["File:Dendrocopos major male scale.jpg",null],"98":[null,null],"104":[null,"File:Passer domesticus - female.jpg"],"106":["File:Pavo cristatus male.jpg","File:Pavo cristatus female at the Curitiba Zoo.jpg"],"110":["File:Falco tinnunculus - male.jpg","File:Falco tinnunculus (female).jpg"],"111":[null,null],"120":[null,"File:Common Linnet - Linaria cannabina - Female.jpg"],"130":["File:Long-tailed duck (Clangula hyemalis) breeding male Oppdal.jpg",null],"134":["File:Anas platyrhynchos (male).JPG","File:Anas platyrhynchos, Female.jpg"],"135":["File:Aix galericulata (male).jpg","File:Aix galericulata (female).jpg"],"137":[null,"File:Circus aeruginosus female-crop.jpg"],"151":["File:Phasianus colchicus-male.jpg","File:Common pheasant (Phasianus colchicus) female Heligan.jpg"],"152":[null,"File:Ficedula hypoleuca-female.jpg"],"155":[null,null],"156":[null,"File:Aythya ferina (female).JPG"],"166":[null,"File:Mergus serrator female.JPG"],"167":["File:Netta rufina (male).jpg",null],"174":[null,"File:Phoenicurus phoenicurus female(js).jpg"],"176":["File:Emberiza schoeniclus male am.jpg",null],"199":["File:Northern shoveler (Spatula clypeata) male Marken.jpg",null],"200":[null,null],"203":["File:Mergellus albellus (male in flight).jpg",null],"208":[null,null],"216":["File:Stonechat - Saxicola rubicola - Male (52979229579).jpg","File:Saxicola rubicola female 02.jpg"],"222":["File:Anas crecca (male).JPG",null],"227":["File:Aythya fuligula (male).jpg","File:Aythya fuligula (female).jpg"],"243":["File:Mareca penelope (male).jpg","File:Mareca penelope female at Cley, Norfolk.jpg"],"255":["File:Yellowhammer (Emberiza citrinella) male Drenthe.jpg",null]}, galleries=new Map(),pendingPhotos=new Map()
+const plainPhotoText=s=>String(s||'').replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim()
+let photoQueue=Promise.resolve()
+function commons(params){
+ const job=photoQueue.then(async()=>{
+ const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),9500)
+ try{
+ const res=await fetch('https://commons.wikimedia.org/w/api.php?'+new URLSearchParams({origin:'*',action:'query',format:'json',formatversion:2,prop:'imageinfo',iiprop:'url|extmetadata',iiextmetadatafilter:'Artist|LicenseShortName|LicenseUrl|Attribution|Credit',iiurlwidth:960,...params}),{signal:ctl.signal})
+ if(!res.ok)throw Error(res.status)
+ const data=await res.json()
+ if(data.error)throw Error(data.error.code)
+ return data.query?.pages||[]
+ }finally{clearTimeout(timer)}
+ })
+ photoQueue=job.catch(()=>{});return job
 }
+function parsePhoto(i,page,explicit){
+ const title=page.title.replaceAll('_',' '),name=title.toLowerCase(),info=page.imageinfo?.[0],meta=info?.extmetadata
+ if(!meta||!/\.(jpg|jpeg)$/i.test(name)||!name.includes(latin[i].toLowerCase())||/illustration|sketch|drawing|painting|eggs?|museum|skeleton|taxiderm|dead |nestling|specimen|collage|juvenile|hybrid|immature|plate \d|lithograph|stuffed|chicks?\b/i.test(name))return
+ const male=/\b(male|drake)\b/.test(name),female=/\b(female|hen)\b/.test(name)
+ let sex=male===female?'Photo':male?'Male':'Female'
+ if(explicit&&explicit!==sex)return
+ const src=info.thumburl||info.url,author=plainPhotoText(meta.Attribution?.value||meta.Artist?.value),license=meta.LicenseShortName?.value
+ if(!author||!license||!/^https:\/\/upload\.wikimedia\.org\//.test(src)||!/^https:\/\/commons\.wikimedia\.org\//.test(info.descriptionurl)||!/^((CC (BY|Zero)|CC0)|Public domain)/i.test(license))return
+ return {title,src,author,license,sex,url:info.descriptionurl,terms:meta.LicenseUrl?.value}
+}
+function gallery(i,expand=false){
+ const key='ukCommons3:'+latin[i]
+ if(!galleries.has(i)){
+ try{let data=JSON.parse(localStorage.getItem(key));if(data&&Date.now()-data.time<604800000)galleries.set(i,data)}catch{}
+ }
+ const cached=galleries.get(i)
+ if(cached&&(!expand||cached.full))return Promise.resolve(cached.items)
+ if(pendingPhotos.has(i))return pendingPhotos.get(i).then(a=>expand?gallery(i,true):a)
+ const task=(async()=>{
+ let items=cached?.items.slice()||[]
+ function add(p){if(p&&!items.some(x=>x.sex===p.sex))items.push(p)}
+ const files=selectedFiles[i]||[]
+ if(!items.length&&files.some(Boolean)){
+ const pages=await commons({titles:files.filter(Boolean).join('|')})
+ for(const [j,file] of files.entries())if(file){
+ const page=pages.find(p=>p.title===file)
+ if(page)add(parsePhoto(i,page,['Male','Female'][j]))
+ }
+ }
+ const hasPair=()=>['Male','Female'].every(s=>items.some(p=>p.sex===s))
+ async function search(sex){
+ const pages=await commons({generator:'search',gsrnamespace:6,gsrlimit:8,gsrsearch:'intitle:"'+latin[i]+'" filetype:bitmap'+(sex?' intitle:'+sex:'')})
+ for(const page of pages.sort((a,b)=>a.index-b.index))add(parsePhoto(i,page,sex))
+ }
+ if(!items.length&&!cached)await search('')
+ if(expand&&!hasPair())for(const sex of ['Male','Female'])if(!items.some(x=>x.sex===sex))await search(sex)
+ if(hasPair())items=items.filter(x=>x.sex!=='Photo').sort((a,b)=>b.sex.localeCompare(a.sex))
+ const data={time:Date.now(),items,full:expand||hasPair()}
+ galleries.set(i,data);if(items.length){try{localStorage.setItem(key,JSON.stringify(data))}catch{}}
+ return items
+ })().finally(()=>pendingPhotos.delete(i))
+ pendingPhotos.set(i,task);return task
+}
+function showThumb(el,items){
+ const p=items[0];if(!p)return
+ const img=new Image()
+ img.alt=profiles[el.dataset.photo].name+' · '+p.sex+' · '+p.author+' · '+p.license
+ img.onload=()=>{el.replaceChildren(img);el.title=img.alt;const tag=document.createElement('span');tag.textContent=items.length>1?'Compare':p.sex==='Photo'?'ⓘ':p.sex;el.append(tag)}
+ img.src=p.src
+}
+const photoWatch=new IntersectionObserver(changes=>{
+ for(const {target:el,isIntersecting} of changes)if(isIntersecting){
+ photoWatch.unobserve(el)
+ const i=+el.dataset.photo
+ gallery(i).then(items=>showThumb(el,items)).catch(()=>{el.textContent='View photos'})
+ }
+},{rootMargin:'100px'})
+new MutationObserver(changes=>{
+ for(const change of changes)for(const node of change.addedNodes)if(node.querySelectorAll)node.querySelectorAll('[data-photo]').forEach(el=>photoWatch.observe(el))
+}).observe(document.body,{subtree:true,childList:true})
+let photoVersion=0
+async function openGallery(i){
+ const version=++photoVersion
+ photoName.textContent=profiles[i].name
+ const panel=document.getElementById('pictures')
+ panel.textContent='Finding photographs…'
+ sourceLink.href='https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search='+encodeURIComponent(latin[i])
+ sourceLink.textContent='More photos · '+latin[i]+' ↗'
+ photoBox.showModal()
+ function display(items){
+ if(version!==photoVersion||!items.length)return
+ panel.replaceChildren()
+ for(const p of items){
+ const fig=document.createElement('figure'),img=new Image(),caption=document.createElement('figcaption'),src=document.createElement('a'),lic=document.createElement('a')
+ img.src=p.src;img.alt=profiles[i].name+' · '+p.sex
+ src.href=p.url;src.target='_blank';src.rel='noopener';src.textContent=p.sex+' · '+p.author
+ lic.href=/^https:\/\/creativecommons.org\//.test(p.terms)?p.terms:p.url;lic.target='_blank';lic.rel='noopener';lic.textContent=p.license
+ caption.append(src,' · ',lic,' · Wikimedia Commons')
+ fig.append(img,caption);panel.append(fig)
+ }
+ document.querySelectorAll('[data-photo="'+i+'"]').forEach(el=>showThumb(el,items))
+ }
+ try{display(await gallery(i));display(await gallery(i,true))}catch{}
+ if(version===photoVersion&&!panel.querySelector('img'))panel.textContent='No credited photograph loaded. Try Wikimedia Commons when online.'
+}
+
 function identity(b,summary=''){
  const i=lookup.get(b),p=profiles[i]
- return `<div class=birdHead><button class="thumb save" data-save="${i}" aria-pressed="${seen.has(p.name)}" aria-label="Save ${p.name}" onclick="saveBird(${i})" title="Save bird · schematic colours">${miniature(p)}<span>${seen.has(p.name)?'★':'☆'}</span></button><div class=birdName><h3>${p.name}</h3><i>${b[1]} · ≈ ${p.cm} cm</i>${summary}</div><div class=actions><button title="Notes" aria-label="Notes" aria-expanded=false onclick="fieldToggle(this)">${art[0]}</button><a target=_blank rel=noopener title="RSPB guide" aria-label="RSPB guide" href="https://www.rspb.org.uk/birds-and-wildlife/${p.slug}">${art[1]}</a><a target=_blank rel=noopener title="Calls" aria-label="Calls" href="https://xeno-canto.org/explore?query=${encodeURIComponent(p.name.replace('Pied/White','White'))}">${art[2]}</a></div></div><div class=notes hidden><p>${p.tip}.</p><p class=muted>${[...p.h].map(x=>habitats[x]).join(' · ')}</p><a href="https://www.bto.org/learn/about-birds/birdfacts/${p.slug}" target=_blank>BTO BirdFacts ↗</a></div>`
+ return `<div class=birdHead><div class=thumb><button class=viewPhoto data-photo="${i}" onclick="openGallery(${i})" aria-label="View photos of ${p.name}">View photos</button><button class=save data-save="${i}" aria-pressed="${seen.has(p.name)}" aria-label="Save ${p.name}" onclick="saveBird(${i})"><span>${seen.has(p.name)?'★':'☆'}</span></button></div><div class=birdName><h3>${p.name}</h3><i>${b[1]} · ≈ ${p.cm} cm</i>${summary}</div><div class=actions><button title="Notes" aria-label="Notes" aria-expanded=false onclick="fieldToggle(this)">${art[0]}</button><a target=_blank rel=noopener title="RSPB guide" aria-label="RSPB guide" href="https://www.rspb.org.uk/birds-and-wildlife/${p.slug}">${art[1]}</a><a target=_blank rel=noopener title="Calls" aria-label="Calls" href="https://xeno-canto.org/explore?query=${encodeURIComponent(p.name.replace('Pied/White','White'))}">${art[2]}</a></div></div><div class=notes hidden><p>${p.tip}.</p><p class=muted>${[...p.h].map(x=>habitats[x]).join(' · ')}</p><a href="https://www.bto.org/learn/about-birds/birdfacts/${p.slug}" target=_blank>BTO BirdFacts ↗</a></div>`
 }
 function catalog(limit=20){
  const clean=x=>x.toLowerCase().replace(/[^a-z]/g,'')
