@@ -17,3 +17,19 @@ self.addEventListener('fetch',e=>{
  }catch{return await cache.match('./index.html')}
  })())
 })
+
+// Cache only full, successfully loaded local photographs within this guide.
+self.addEventListener('fetch',event=>{
+ const r=event.request
+ if(r.method!=='GET'||!r.url.startsWith(self.registration.scope+'birds/')||!r.url.endsWith('.webp')||r.headers.has('range'))return
+ event.respondWith((async()=>{
+  const cache=await caches.open('uk-field-photos-v1')
+  const existing=await cache.match(r)
+  if(existing)return existing
+  const response=await fetch(r)
+  if(response.status===200&&response.headers.get('content-type')?.startsWith('image/')){
+   try{await cache.put(r,response.clone())}catch{}
+  }
+  return response
+ })())
+})
