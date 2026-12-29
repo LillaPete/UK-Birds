@@ -1,90 +1,396 @@
-<!doctype html><html lang="en-GB" class="dark"><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#10221f"><title>UK Birds · Field guide</title>
+<!doctype html><html lang=en class=dark><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090e0d"><title>Bird Identifier · UK</title>
 <style>
-*{box-sizing:border-box}body{background:#091715;color:#eef6ef;font:15px/1.45 system-ui;margin:auto;max-width:1140px;padding:18px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header{margin:6px 0 22px}small,label{display:block;color:#a6bfb6;font-size:12px}header small,b{color:#a0e9be;letter-spacing:2px;font-weight:650;font-size:11px}h1,h2,p{margin:0}h1{font:36px Georgia;margin-top:4px}h2{font:24px Georgia}main{display:grid;grid-template-columns:1fr 1fr;gap:24px}section{min-width:0}aside,article{background:#10231f;border:1px solid #28413b;border-radius:18px;padding:16px;margin-bottom:10px}canvas{display:block;width:100%;max-height:285px;aspect-ratio:96/57;cursor:pointer;background:radial-gradient(ellipse,#29443b,transparent 70%);touch-action:manipulation}button,input,select{border-radius:11px;padding:10px;color:inherit;font:inherit;background:#19332e;border:1px solid #34524a;min-height:42px;max-width:100%}button,select,summary{cursor:pointer}button:hover,select:focus{border-color:#95ddb4}input,select{width:100%;font-size:16px}select{margin:4px 0 9px}button[aria-pressed=true],.go{background:#aeefc6;color:#10231f}.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}#paint{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#paint button{display:flex;align-items:center;gap:6px;font-size:12px;padding:5px;text-align:left}i{display:inline-block;width:18px;height:18px;border-radius:50%;border:1px solid #ffffff55;flex:none}article p{margin:8px 0;color:#d3e1db}article a,footer a{color:#a0e9be;text-underline-offset:3px}article button{padding:8px}summary{padding:10px 0;color:#b3cfc3}footer{color:#a6bfb6;font-size:13px;margin:20px 0}#hint{margin:12px 0;font-size:14px;color:#c5ddcf}#matches{scroll-margin:10px}#jump{display:none}#zones{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}#zones button{font-size:12px;padding:5px 8px;min-height:34px}#zones i{width:10px;height:10px;margin-right:3px}#more{width:100%}#more[hidden]{display:none}#saved{white-space:nowrap}a{display:inline-block;margin-right:12px} @media(max-width:760px){main{display:block}body{padding:12px 12px 80px}aside{padding:12px}canvas{max-height:none}#jump{display:block;position:fixed;bottom:12px;left:5%;width:90%;box-shadow:0 0 22px #08140f;font-weight:650}h1{font-size:30px}header{margin-bottom:12px}}
+*{box-sizing:border-box}body{margin:0;background:#f4f3ed;color:#193934;font:15px/1.5 system-ui}header{background:#123d35;color:white}header div,main{max-width:1260px;margin:auto;padding:20px 4%}header div,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}header div{padding-block:15px}h1,h2,h3{font:normal 36px/1.1 Georgia;margin:6px 0 15px}h2{font-size:26px}h3{font-size:22px;margin:8px 0}b.logo{font:26px Georgia}small,label,summary{font-weight:650}small{font-size:11px;text-transform:uppercase;letter-spacing:1.6px;color:#54736a}button,select,input{font:inherit;color:inherit;cursor:pointer}button,select{background:white;border:1px solid #c7d2cb;border-radius:9px;padding:8px 12px;font-size:14px}button:hover,button.on{background:#dceae0;border-color:#528275}nav button{background:transparent;color:#fff;border:0}nav button.on,nav button:hover{color:#153f37;background:#e1edb2}.box,article,dialog{background:white;border-radius:18px;border:1px solid #dce0d7;padding:20px}section{display:grid;grid-template-columns:1.08fr 1fr;gap:24px;align-items:start}.board{background:radial-gradient(white,#e8eee6);border-radius:14px;position:relative;margin:15px 0}canvas{display:block;width:100%;cursor:crosshair}.board small{position:absolute;top:12px;left:15px}.board button{position:absolute;right:10px;bottom:10px}input[type=range]{width:100%;accent-color:#176956;margin:14px 0}p{margin:6px 0 12px}.muted,i,em{color:#59716a;font-size:14px}.wrap{display:flex;flex-wrap:wrap;gap:6px}details{border-top:1px solid #dfe6de;padding:13px 0;margin-top:12px}summary{cursor:pointer}.control{margin-top:16px}.control button{font-size:13px;padding:7px 10px}article{margin-bottom:12px}article p{font-size:14px}a{color:#116654}dialog{color:inherit;width:min(440px,94vw)}dialog::backdrop{background:#15363080}.dot{display:inline-block;width:16px;height:16px;border-radius:50%;border:1px solid #18383138;vertical-align:middle;margin-right:5px}.bar{height:8px;display:flex;overflow:hidden;border-radius:5px;width:100px}.bar span{flex:1;border:1px solid #172a2010}.tag{background:#eff2e9;padding:4px 8px;border-radius:6px;font-size:13px}#search{padding:14px;width:100%;border:1px solid #ccd6ca;border-radius:12px;margin-bottom:18px;cursor:text}#library{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:10px}#library article{margin:0}.sound{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}.sound a{text-align:center;text-decoration:none;font-size:18px}.sound span{display:block;color:#58756b;font-size:12px}.sound button{margin-left:auto}.primary{background:#175747;color:white;border:0}.primary:hover{background:#246955}.top{padding:12px 0}.minor{border:0;padding:5px;color:#407064;background:transparent}#results{max-height:1100px;overflow:auto}#results article:first-child{border-color:#97ad93}strong{color:#195943}footer{padding:24px 0} [hidden]{display:none!important}
+@media(max-width:790px){section{grid-template-columns:1fr}h1{font-size:29px}.box,article{padding:15px}nav{gap:0}nav button{padding:8px}#results{max-height:none}.logo span{display:none}header div{padding-block:12px}.board small{font-size:9px}.top button{white-space:nowrap}}
+.board{position:sticky;top:6px;z-index:2;box-shadow:0 3px 14px #1735290d}
+.board canvas{max-height:36vh;width:auto;max-width:100%;margin:auto}
+@media(max-height:490px){.board small{font-size:8px}.board button{font-size:11px;padding:5px}}
+</style><style>#dock,.phoneOnly{display:none}
+input[type=range]{display:block;margin:3px 0;height:44px;touch-action:pan-y}
+.control>label{display:flex;justify-content:space-between;align-items:center;gap:4px}
+.control output{font-weight:400;font-size:13px;color:#53736b}
+.control .wrap button.on,#paints button.on{background:#185849;color:white}
+.control .wrap button.on .dot,#paints button.on .dot{border-color:white}
+#comp{pointer-events:none}
+button,a,summary,canvas{touch-action:manipulation}
+@media(max-width:790px),(max-width:970px) and (max-height:520px){
+ body{font-size:16px;-webkit-text-size-adjust:100%;padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+ header{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+ header div{padding:6px 12px}b.logo{font-size:20px;white-space:nowrap}.logo span{display:none}
+ nav{gap:0}nav button{padding:6px 8px;font-size:14px}
+ main{padding:10px max(10px,env(safe-area-inset-right)) 0 max(10px,env(safe-area-inset-left))}
+ h1{font-size:24px;margin:4px 0}.top{padding:0 3px 10px}.top small{font-size:10px}
+ section{display:block}.box,article{padding:12px;border-radius:14px}
+ button,summary,.sound a,article a{min-height:44px}
+ button{min-width:44px;font-size:15px}
+ .row{flex-wrap:wrap;gap:6px}
+ .top{flex-wrap:nowrap}.top button{font-size:14px;padding:6px 9px}
+ .control button{font-size:14px;flex:1 0 auto}
+ .board{top:env(safe-area-inset-top);margin:0 0 12px;padding-top:20px;border:1px solid #dde5dc}
+ .board canvas{max-height:31vh;max-height:31svh}
+ .board small{left:10px;top:6px;font-size:10px;letter-spacing:1px}
+ .board button{bottom:3px;right:3px;padding:5px 8px;font-size:13px}
+ .box{display:flex;flex-direction:column}.board{order:-1}
+ #dock{position:fixed;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));left:0;right:0;bottom:0;z-index:5;background:#103c34;padding:7px max(4px,env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left));box-shadow:0 -3px 14px #153b321c}
+ #dock button{padding:5px 0;border:none;background:transparent;color:white;font-size:clamp(12px,3.5vw,15px);font-weight:600}
+ #dock .on{background:#e1edb2;color:#123d35}
+ #idview:not([data-step="0"]) #measure,#idview:not([data-step="1"]) #paintPanel,#idview:not([data-step="2"]) #formPanel,#idview:not([data-step="3"]) #cluePanel,#idview:not([data-step="4"]) #matchPanel,#idview[data-step="4"] .box{display:none}
+ #results{max-height:none;overflow:visible}
+ #results h3{font-size:23px}
+ #formPanel,#cluePanel{padding:0;border:0;margin:0}
+ .control{margin:0 0 15px;border-top:1px solid #e0e7e0;padding-top:10px}
+ .control>label{min-height:30px;flex-wrap:wrap}
+ .control .wrap{margin-top:5px}
+ .sound{gap:4px}.sound a{min-width:42px}
+ article a{display:inline-flex;align-items:center;justify-content:center;flex-direction:column}
+ #search{font-size:16px;min-width:0}
+ #paints{display:grid;grid-template-columns:repeat(2,1fr)}
+ #paints button{text-align:left;padding:6px}
+ dialog{max-height:88vh;max-height:88dvh;padding:12px;overflow:auto;overscroll-behavior:contain}
+ dialog .row{position:sticky;top:-12px;padding:8px 0;background:white;z-index:1}
+ dialog h2{margin:0}
+ .phoneOnly{display:block}.measureEnds{font-size:13px}.measureEnds #ref{display:none}
+ #measure .row:first-child{flex-wrap:nowrap}#sz{font-size:14px}
+ #measure .primary{width:100%;margin-top:12px}
+ input[type=range]{-webkit-appearance:none;background:transparent}
+ input[type=range]::-webkit-slider-runnable-track{height:7px;background:#cfddd6;border-radius:8px}
+ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;margin-top:-11px;width:29px;height:29px;border-radius:50%;background:#176454;border:3px solid white;box-shadow:0 1px 4px #14372c70}
+ @media(orientation:landscape) and (min-width:540px){
+ .box{display:grid;grid-template-columns:42% minmax(0,1fr);gap:12px;align-items:start}
+ .board canvas{max-height:56vh;max-height:56svh}
+ .board{top:5px}
+ #paints{grid-template-columns:repeat(3,1fr)}
+ }
+}
+@media(max-width:355px){b.logo{font-size:16px}nav button{font-size:13px;padding:6px}.top small{letter-spacing:.5px}h1{font-size:21px}}
+header{position:sticky;top:0;z-index:4}
+header div{padding-block:6px;justify-content:flex-start;gap:8px}
+nav{margin-left:auto}
+#birdToggle{background:#e1edb2;color:#123d35;display:flex;align-items:center;justify-content:center;gap:1px;padding:3px;border:none;height:44px;min-width:50px}
+#birdToggle span{font-size:18px;line-height:1}
+#birdToggle[aria-expanded=false] span{transform:rotate(180deg)}
+.board{top:calc(60px + env(safe-area-inset-top))}
+#idview[data-step="4"] :is(.top,.box){display:none}
+#idview[data-step="4"] section{display:block}
+#idview[data-step="4"] #results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:12px;align-items:start;max-height:none;overflow:visible}
+.birdHead{display:grid;grid-template-columns:minmax(0,1fr) 41%;grid-template-rows:1fr auto;align-items:stretch;gap:6px 10px;margin:9px 0}
+.birdName{grid-area:1/1;min-width:0;overflow-wrap:anywhere;container-type:inline-size}
+.birdName h3{margin:0 0 4px;text-wrap:balance}
+.birdName i{display:block;line-height:1.2}
+.birdHead .thumb{grid-area:1/2/3/3;position:relative;align-self:end;aspect-ratio:1;overflow:hidden;border:0;padding:0;width:100%;min-height:106px;background:#e6eee6}
+.thumb img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+article .sound{display:flex;align-items:center;flex-wrap:nowrap;gap:3px;margin:3px 0 0;padding:0;line-height:1}
+.readings{min-width:0}
+.chinese{line-height:1.3;font-size:19px}
+article .sound .chinese a{display:inline;min-width:0;min-height:0;font:inherit;padding:0;letter-spacing:normal}
+.jyutping{font-size:12px;line-height:1.32;color:#58756b;word-break:normal;overflow-wrap:normal;text-wrap:balance}
+.dark .jyutping{color:#94a49b}
+.nameTools{display:flex;flex:none;align-items:center}
+:is(#results,#library) .nameTools button{display:grid;place-items:center;box-sizing:border-box;min-width:0;width:44px;height:44px;color:inherit;border:0;padding:0;margin:0;background:transparent;box-shadow:none;appearance:none}
+.nameTools svg{width:24px;height:24px}
+.nameTools .copyName svg{justify-self:end;margin-right:3px}
+.nameTools .pronounce svg{justify-self:start;margin-left:3px}
+.nameTools button:active svg{opacity:.6}
+article .copyNotice{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+@container (max-width:220px){
+ :is(#results,#library) .nameTools button{width:34px}
+ .jyutping{font-size:11.5px}
+}
+#photoBox{width:min(690px,94vw)}#largePhoto{display:block;width:100%;max-height:60vh;object-fit:contain;background:#eef0e9}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+.scale button{font-size:13px;line-height:1.18;min-width:0;padding:4px 1px;min-height:44px;background:#f3f6f2;border:0;overflow-wrap:anywhere}
+.scale button.on{background:#195943;color:white}
+.control input[type=range],#size{display:block;width:calc(80% + 26px);margin:0 auto;height:44px}
+.control label{display:flex;gap:8px;align-items:center;justify-content:space-between}
+#ref{text-align:center;font-size:13px;margin-top:9px}
+@media(max-width:790px),(max-width:970px) and (max-height:520px){
+ header div{gap:6px;padding-inline:8px}
+ b.logo{font-size:18px}nav button{padding:4px 6px;font-size:13px}
+ .scale button{font-size:clamp(11px,3.16vw,14px)}
+ .board canvas{max-height:28vh;max-height:28svh}
+ .board{top:calc(57px + env(safe-area-inset-top))}
+
+ .control{scroll-margin-top:40vh}
+ #matchPanel h2{margin:8px 0}
+}
+@media(max-width:365px){b.logo{font-size:15px}.scale button{font-size:10.5px}header div{gap:3px}nav button{font-size:12px}}
+@media(orientation:landscape) and (max-height:520px){.board canvas{max-height:48svh}}
+/* Field lighting and the observation comparison */
+:root{--yes:#116839;--maybe:#925400;--no:#ac302b;--unknown:#62716c;--rule:#d9e3dc}
+@media(max-width:420px){header div{gap:4px}nav button{font-size:13px;padding-inline:5px}b.logo{font-size:16px}}
+@media(max-width:360px){header b.logo{font-size:0}header b.logo:after{content:'UK Birds';font-size:17px}nav button{font-size:12px;padding-inline:4px}}
+.tally{display:flex;flex-wrap:wrap;gap:4px 13px;font-size:14px;font-weight:650;margin:8px 0 12px;font-variant-numeric:tabular-nums}
+.compareHeader,.compareLine{display:grid;grid-template-columns:1fr .95fr .95fr;gap:7px;align-items:center;border-top:1px solid var(--rule);padding:10px 0;font-size:14px;overflow-wrap:anywhere}
+.compareHeader{font-size:12px;font-weight:700;color:var(--unknown)}
+.compareLine small{display:block;font-size:11px;letter-spacing:.3px;text-transform:none;color:inherit}
+.compareLine b{font-weight:600}
+.comparison h4{margin:14px 0 8px}
+.match{color:var(--yes)}.close{color:var(--maybe)}.different{color:var(--no)}.unseen{color:var(--unknown)}
+html.dark{color-scheme:dark;background:#060908;--yes:#78c294;--maybe:#d5a35c;--no:#e48079;--unknown:#87948e;--rule:#26312d}
+.dark body{background:#060908;color:#b7c4bc}
+.dark header,.dark #dock{background:#090e0d;color:#b6c8bc;box-shadow:none}
+.dark header{border-bottom:1px solid var(--rule)}
+.dark :is(.box,article,dialog,dialog .row,#search){background:#0e1412;color:#b7c4bc;border-color:#26342e}
+.dark #results article:first-child{border-color:#40584b}
+.dark :is(button,select,.scale button){background:#161f1b;color:#b4c4ba;border-color:#31433a}
+.dark :is(.primary,button.on,#dock button.on,#birdToggle,nav button.on,.scale button.on,.control .wrap button.on,#paints button.on){background:#264738;color:#c4d9c9;border-color:#496d58}
+.dark #birdToggle svg path:last-child{stroke:#264738}
+.dark :is(.muted,i,em,.sound span,small:not(.match,.close,.different,.unseen),#ref,.control output){color:#94a49b}
+.dark .compareLine small{color:inherit}
+.dark :is(a,.sound a,strong){color:#90bda4}
+.dark :is(details,.control){border-color:var(--rule)}
+.dark .board{background:radial-gradient(#1b2421,#0e1512);box-shadow:none;border:1px solid #24302a}
+.dark .board canvas{filter:brightness(.78)}
+.dark .thumb,.dark #largePhoto{background:#0a0f0d}
+.dark .thumb img,.dark #largePhoto{filter:brightness(.68)}
+.dark .dot{border-color:#647069}
+.dark dialog::backdrop{background:#000b}
+.dark input[type=range]{accent-color:#769f85}
+.dark input[type=range]::-webkit-slider-runnable-track{background:#33493e;border-radius:10px}
+.dark input[type=range]::-webkit-slider-thumb{background:#87a997;border-color:#294437;box-shadow:none}
+.dark :focus-visible{outline:2px solid #7ab79c;outline-offset:2px}
+@media(max-width:380px){.compareLine{font-size:13px}.tally{gap:8px;font-size:13px}}
+.board{isolation:isolate;padding:6px 3px 4px}
+.board #comp{position:static;display:block;text-align:center;font-size:10px;letter-spacing:1.1px}
+.board .swatches{display:flex;justify-content:space-around;position:relative;z-index:2}
+.board .swatches button{position:static;display:grid;place-items:center;flex:1 1 0;min-width:0;padding:0;height:44px;min-height:44px;background:transparent;border:0}
+.board .swatches button span,.unknownSample{
+ display:block;width:24px;height:24px;box-sizing:border-box;border:1px solid #8a948e;border-radius:3px;
+ background:linear-gradient(135deg,transparent 45%,#dc3939 46% 54%,transparent 55%),linear-gradient(90deg,#090909 50%,#fff 50%)
+}
+.swatches button:is(:hover,:focus-visible) span{outline:2px solid currentColor;outline-offset:2px}
+#leaders{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;color:#0b1915}
+.dark #leaders{color:#e1eee6}
+#picker{max-height:85vh;max-height:85svh;overflow:auto}
+#picker .row{position:sticky;top:-20px;background:inherit;padding:8px 0;z-index:2}
+#picker .dot{width:19px;height:19px;border-radius:3px}
+#paints{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#paints button{display:flex;align-items:center;text-align:left;min-height:44px;padding:5px;font-size:14px;overflow-wrap:anywhere}
+#paints button .dot{flex-shrink:0}
+#rgbPanel{border-top:1px solid var(--rule);padding-top:12px;margin-top:12px}
+#rgbPanel label{display:grid;grid-template-columns:54px 1fr 34px;align-items:center;gap:8px;font-size:14px}
+#rgbPanel output{text-align:right;font-variant-numeric:tabular-nums}
+#rgbPanel input{min-width:0}
+#rgbPanel button{width:100%;min-height:44px}
+#rgbSample{display:inline-block;width:44px;height:44px;border-radius:5px;border:1px solid #899b92}
+.rgbHead{display:flex;gap:10px;align-items:center}
+#rgbFamily{display:block}
+@media(max-width:480px){
+ #picker .row{top:-12px}
+ #paints{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .board .swatches button span{width:21px;height:21px}
+ .board canvas{max-height:24svh}
+ #idview[data-step="1"] .board canvas{max-height:36svh}
+}
+@media(max-height:670px) and (orientation:portrait){.board canvas{max-height:19svh}}
+@media(orientation:landscape) and (max-height:520px){
+ .board canvas{max-height:33svh}
+ .board #comp{display:none}
+}
+#questions .swatches button{background:transparent;border:0;box-shadow:none}
+#questions .swatches button:active span{outline:2px solid currentColor;outline-offset:2px}
+.dark .board{background:radial-gradient(#26322f,#111815)}
+.dark .board canvas{filter:brightness(.92)}
+@media(max-height:670px) and (orientation:portrait){.board canvas{max-height:23svh}}
+/* Patch controls follow a rounded perimeter, with an unobstructed centre. */
+#questions .board{padding:32px 28px;min-width:0;position:sticky}
+#questions .swatches{display:block;position:absolute;inset:0;pointer-events:none}
+#questions .swatches button{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;min-width:0;right:auto;bottom:auto;pointer-events:auto}
+#questions .swatches button span,.unknownSample{
+ width:23px;height:23px;border-radius:3px;border:1px solid #64706e;
+ background:linear-gradient(135deg,transparent 46%,#ce3232 46% 54%,transparent 54%),#030303
+}
+#questions .swatches button.hasColour span{filter:brightness(.77);opacity:.82}
+.dark #questions .swatches button.hasColour span{filter:brightness(.65);opacity:.78}
+.dark #questions .swatches button:not(.hasColour) span,.dark .unknownSample{opacity:.82}
+#questions .board canvas{width:100%;max-width:100%;height:auto;max-height:none}
+#ref{margin:10px 0 6px}
+#questions label[for=size]{font-size:15px}
+#results .fieldNotes{margin:12px 0 0;padding:10px 0}
+.fieldNotes p:first-of-type{margin-top:10px}
+@media (max-width:790px),(max-width:970px) and (max-height:520px){
+ #questions .board{margin:0 0 12px;padding:30px 20px}
+ #questions .swatches button span{width:20px;height:20px}
+ #questions .board canvas{max-height:26svh;width:auto}
+ #idview[data-step="1"] #questions .board canvas{max-height:42svh}
+}
+@media (max-height:620px) and (orientation:portrait){#questions .board canvas{max-height:22svh}}
+@media(orientation:landscape) and (max-height:520px){
+ #questions .board{padding:24px 18px}
+ #questions .board canvas,#idview[data-step="1"] #questions .board canvas{max-height:39svh}
+}
+#leaders g{opacity:.32}
+#leaders line,#leaders circle{stroke:currentColor;stroke-width:1;fill:none}
+#resetGuide{display:grid;place-items:center;width:44px;height:44px;padding:0;flex:none;color:inherit;background:transparent}
+#resetGuide:active{background:#ffffff22}
+#sz,.control output{text-align:right;min-width:0;overflow-wrap:anywhere;font-size:14px;font-weight:400;color:#54736a}
+.dark #sz,.dark .control output{color:#94a49b}
+@media(max-width:460px){header b.logo{font-size:0}header b.logo:after{content:'UK Birds';font-size:17px}nav [data-page="1"] span{display:none}}
+@media(max-width:350px){header b.logo{display:none}header div{justify-content:space-between}nav{margin-left:0}}
+
+/* Shared control dimensions */
+:root{--gap:6px;--control-h:52px;--pad:10px}
+header div,nav,.row,.sound{gap:var(--gap)}
+header div{padding-block:5px}
+header nav button,#birdToggle,#resetGuide,#dock button{height:44px;min-height:44px}
+#dock{gap:var(--gap)}
+.box,article,dialog{padding:var(--pad)}
+section{gap:14px}
+.top{padding:4px 0 8px}
+.top h1{margin:3px 0}
+#questions .board{margin-block:6px 10px}
+#questions .control{margin:0;padding:6px 0 8px;border-top:1px solid var(--rule)}
+#questions .control>label{min-height:24px;line-height:1.2;margin-bottom:4px}
+#questions details{margin:6px 0 0;padding:0;border:0}
+#questions summary,article summary{min-height:44px;line-height:1.4;padding:10px 0}
+#questions input[type=range]{height:44px;margin-block:0}
+#questions .tiles,#picker #paints{display:flex;flex-wrap:wrap;gap:var(--gap)}
+#questions .tiles button,#picker #paints button{
+ flex:1 0 calc((100% + var(--gap)) / var(--row-size,3) - var(--gap) - .1px)
+}
+#questions .tiles button{position:relative;font-size:clamp(12px,3.2vw,14px);line-height:1.1;text-wrap:balance;overflow-wrap:anywhere}
+#questions{--gap:8px}
+#questions .scale{gap:var(--gap)}
+#questions .scale button,#questions .tiles button,main .primary,article a[target="_blank"]:not(.sound a,.actions a),dialog button,#search{
+ box-sizing:border-box;min-width:0;min-height:var(--control-h);height:var(--control-h);padding:3px 5px;margin:0;border-radius:9px
+}
+#questions .scale button{padding-inline:1px;font-size:clamp(10px,2.95vw,13px)}
+#questions :is(.tiles,.scale) button{background:#162820;border:1px solid #3a5649}
+#questions .illustrated button{display:grid;place-items:center;padding:3px}
+#questions .illustrated svg{width:100%;height:44px;display:block;pointer-events:none}
+#questions :is(.tiles,.scale) button.on{color:#c4d9c9;background:#294b3b;border-color:#91cda4;box-shadow:inset 0 0 0 1px #91cda4}
+#questions button.phoneOnly{margin-top:var(--gap)}
+article .row:has(>.primary){display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+article .row>a[target="_blank"]{display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;line-height:1.2}
+#picker .row,dialog .row{top:-10px;padding:4px 0;margin-bottom:var(--gap)}
+#picker #paints{gap:var(--gap)}
+#rgbPanel button{margin:var(--gap) 0 0}
+#photoBox .row button{min-width:60px}
+#search{padding-inline:10px}
+@media(max-width:360px){
+ :root{--pad:8px}
+ #questions .tiles button{font-size:11.5px}
+ header div,nav{gap:3px}
+ #dock{gap:3px}
+}
+@media(max-width:490px){#questions .board{margin-top:0}}
+
+.listTools{display:grid;grid-template-columns:1fr 1.15fr;gap:6px;margin:12px 0 6px}
+.listTools select{width:100%;min-width:0;height:52px;font-size:16px;padding:5px}
+.dark .listTools select{background:#161f1b;color:#b4c4ba}
+.totals{min-height:48px;font-size:14px}.totals a{display:flex;align-items:center;min-height:44px}
+#library article{content-visibility:auto;contain-intrinsic-size:auto 230px}
+#library .record{font-size:13px;line-height:1.4;margin:6px 0}
+@media(max-width:530px){header b.logo{font-size:0}header b.logo:after{content:'UK Birds';font-size:17px}}
+
+.actions{grid-area:2/1;display:grid;grid-template-columns:repeat(3,minmax(44px,78px));justify-content:space-between;gap:6px;margin:0;width:100%}
+:is(#results,#library) .actions > :is(a,button),#resetGuide,#birdToggle{display:grid;place-items:center;box-sizing:border-box;padding:0;min-width:44px;width:44px;height:44px;min-height:44px;border:1px solid var(--rule,#97a89c);border-radius:10px;flex:none}
+:is(#results,#library) .actions > :is(a,button){width:100%;height:auto;aspect-ratio:1;padding:0;background:transparent;color:inherit;text-decoration:none}
+.dark :is(#results,#library) .actions > :is(a,button){background:#161f1b;color:#b4c4ba;border-color:#31433a}
+.actions svg{width:60%;height:60%;min-width:27px;min-height:27px}
+#resetGuide svg{width:25px;height:25px}
+:is(#results,#library) .actions > :is(button[aria-expanded=true],button:enabled:active,a:active){background:#53887540}
+:is(#results,#library) button.tally{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 10px;align-items:center;gap:2px;width:100%;margin:4px 0 0;padding:4px 0;border:0;border-radius:0;border-top:1px solid var(--rule);background:transparent;font-size:11px;line-height:1.2;min-height:44px}
+.tally b{display:block;font-size:16px;font-weight:650}
+.tally:after{content:"";border:solid currentColor;border-width:0 2px 2px 0;width:5px;height:5px;transform:rotate(45deg)}
+.tally[aria-expanded=true]:after{transform:rotate(225deg)}
+@container (max-width:180px){
+ :is(#results,#library) button.tally{font-size:10px;grid-template-columns:1fr .85fr 1.2fr 8px}
+}
+.notes p{margin:8px 0}.comparison{padding-bottom:8px}.more{width:100%;margin:8px 0 22px}
+@media(max-width:355px){article summary.tally{font-size:12px}}
+
+#spectrum{position:relative;width:min(100%,280px,44dvh);margin:12px auto 4px}
+#hues{display:block;width:100%;aspect-ratio:1;touch-action:none;cursor:crosshair;border-radius:6px}
+#cursorRing{position:absolute;width:17px;height:17px;border:2px solid white;box-shadow:0 0 0 1px #111,inset 0 0 0 1px #111;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none}
+#rgbPanel #fine{margin:4px 0;padding:0}
+#fine summary{display:flex;align-items:center;min-height:40px}
+
+#rgbPanel #fine{display:flex;gap:8px;margin-top:14px}
+#rgbPanel #fine label{display:flex;flex-direction:column;align-items:stretch;gap:4px;flex:1;min-width:0;font-size:13px}
+#fine input{width:100%;border:1px solid var(--rule);background:transparent;color:inherit;border-radius:8px;padding:6px;min-height:44px;box-sizing:border-box;font-size:16px}
+#questions .pairedControl .tiles{margin-top:var(--gap)}
+#cluePanel h3{font:600 16px/1.4 system-ui;margin:16px 0 8px}
+#results article>.primary{padding-inline:14px}
+#results .more{grid-column:1/-1}
+
+#liveBird{display:none}
+@media(max-width:790px),(max-width:970px) and (max-height:520px){
+ #idview:not([data-step="4"]) #liveBird:not([hidden]){
+  display:block;position:fixed;z-index:4;bottom:calc(58px + env(safe-area-inset-bottom));left:0;width:100%;
+  height:44px;border:0;border-radius:0;border-top:1px solid var(--rule);background:#e6eee6;color:#133e32;
+  white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:14px;font-weight:600;padding:0 12px
+ }
+ .dark #idview #liveBird:not([hidden]){background:#14231c;color:#a8c6b3}
+ #idview:not([data-step="4"]):has(#liveBird:not([hidden])){padding-bottom:44px}
+}
+
+article .actions button:disabled{opacity:.38;filter:grayscale(1);cursor:default;background:transparent}
+#callBox{width:min(390px,94vw);box-sizing:border-box}
+#callAudio{display:block;width:100%;margin:12px 0}
+#callBox h3{flex:1}
+.callLinks{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px}
+#callMessage:empty{display:none}
+
+header #birdToggle{display:flex;align-items:center;justify-content:center;gap:0}
+#birdToggle svg{width:28px}
+#birdToggle span{font-size:14px}
+@container (max-width:180px){
+ .chinese{font-size:17px}
+ :is(#results,#library) .nameTools button{width:30px}
+ .nameTools svg{width:22px}
+}
+#questions .clueHeading{font-weight:650;min-height:24px;line-height:1.2;margin-bottom:4px}
+#questions .tiles .clueInfo{display:grid;place-items:center;flex:0 0 var(--control-h);width:var(--control-h)}
+.clueInfo svg{width:25px;height:25px}
+#questions .clueInfo:active{background:#759e852e}
+#clueDialog{max-height:82vh;max-height:82dvh;overflow:auto;overscroll-behavior:contain}
+#clueDialog .row{position:sticky;top:calc(-1 * var(--pad));z-index:1;background-color:inherit;padding:6px 0;border-bottom:1px solid var(--rule)}
+#clueTitle{margin:0;font-size:26px}
+#clueDialog button{height:44px;min-height:44px;padding:0 14px}
+#clueList{margin:0 4px 5px;line-height:1.4}
+#clueList dt{font-weight:650;margin:0 0 2px;padding-top:9px}
+#clueList dd{margin:0;padding:0 0 10px;font-size:15px}
+#clueList dd:not(:last-child){border-bottom:1px solid var(--rule)}
+#picker #patch{font-size:26px;margin:4px 0}
+#paints #rgbToggle{justify-content:center;align-items:center}
+.colourWheel{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle,#fff 0%,transparent 72%),conic-gradient(#d64648,#ec9636,#f2d84c,#56be68,#39b8bd,#466ed9,#ae4fc2,#d64648);box-shadow:inset 0 0 0 1px #0002}
+.dark .colourWheel{filter:brightness(.8)}
+#paints #rgbToggle[aria-expanded=true]{border-color:currentColor}
+#picker .pickerFooter{position:sticky;bottom:calc(-1 * var(--pad));background:inherit;padding:var(--gap) 0 var(--pad);margin-bottom:calc(-1 * var(--pad));z-index:2}
+#picker .pickerFooter button{display:block;width:100%}
+#picker{scroll-padding-block:50px 68px}
+#results .bar{height:14px;width:min(48%,176px);gap:2px;border-radius:3px}
+#results .bar span{display:flex;flex-direction:column;border:0;border-radius:2px;overflow:hidden;background:#26312d}
+#results .bar i{flex:1}
+
+.birdHead .thumb.save span{position:absolute;right:5px;top:0;font-size:22px}.birdHead .thumb.save{position:relative;font-size:30px;color:var(--green,#87d7af);display:grid;place-items:center}
+.birdHead .thumb.save[aria-pressed=true]{color:#ffd067}
+#context .tiles:not(.illustrated) button{padding:6px;overflow-wrap:anywhere}
 </style>
-<header><div><small>UNITED KINGDOM　/　FIELD GUIDE</small><h1>Bird Identifier</h1></div><button id=reset>Reset</button></header>
-<main><section><aside><div class=row><b>01　 FIELD CLUES</b><small id=offline>Online guide</small></div><br>
-<div class=grid id=fields></div>
-<details><summary>Bill shape, legs and tail</summary><div id=shape class=grid></div></details></aside>
-<aside><div class=row><b>02　 PLUMAGE</b><button id=clear>Clear area</button></div>
-<canvas id=bird width=960 height=570 aria-label="Bird diagram. Choose a body area using the buttons below."></canvas>
-<small>Tap the bird or a region, then choose one or more colours.</small><div id=zones></div><div id=paint></div></aside>
-</section><section id=matches><div class=row><input id=query type=search placeholder="Search 256 birds" aria-label="Search by name"><button id=saved aria-pressed=false>☆ Saved</button></div>
-<p id=hint></p><div id=results></div><button id=more>Show more</button></section></main>
-<footer>Checklist based on <a href="https://www.bto.org/learn/about-birds/birdfacts/about-birdfacts/alphabetical-list-regularly-occurring-uk-bird-species">BTO BirdFacts</a> · Independent guide. Sizes are approximate. Profiles simplify seasonal and sex differences. Where details are missing, face colour follows the head, throat and belly follow the breast, and back, rump and tail follow the wing at reduced weight. Scores show clue agreement, not probability. Photos, sounds and external guides need internet. Saved birds stay on this device. <span id=notice></span></footer>
-<button id=jump class=go>View matches</button>
-<script>const $=id=>document.getElementById(id),bird=$('bird'),chosen=Array(12).fill(null),colors=Array.from({length:11},()=>[]),middleSize=20
-let lengthCm=null,active=3,limit=12,only=false,seen=new Set()
-try{seen=new Set(JSON.parse(localStorage.ukBirds||'[]'))}catch{}
-const palette={k:['Black','#242729'],s:['Grey','#969fa3'],w:['White','#fff'],f:['Cream / Buff','#dfc695'],b:['Brown','#885638'],o:['Orange / Chestnut','#da783d'],r:['Red / Pink','#e74a56'],y:['Yellow','#efcd30'],g:['Green / Olive','#77944a'],u:['Blue','#388ad0'],v:['Purple','#89569c']}
-const colourCode=c=>palette[c][1]
-const zones='Crown Face Throat Breast Belly Back Wing Rump Tail Bill Legs'.split(' ')
+<header><div><button id=birdToggle aria-label="Toggle Bird Identifier" aria-expanded=true aria-controls="questions" onclick="toggleBird()"><svg viewBox="0 0 42 38" width="34" height="32" aria-hidden="true"><path fill="currentColor" d="M1 10l7-3C12 0 21 2 23 10c2 5 8 10 18 15l-11 1C17 36 5 25 7 12Z"/><circle cx="13" cy="8" r="1.7" fill="#123d35"/><path d="M14 15Q18 26 29 23M15 29l-2 6m8-6-1 6" fill="none" stroke="#123d35" stroke-width="2" stroke-linecap="round"/></svg></button><b class=logo>UK Birds<span> / Field guide</span></b><nav><button id=namesToggle aria-pressed="false" aria-controls="names" onclick="page(names.hidden?1:0)">Names<span> · 256</span></button><button type=button id=resetGuide onclick="refreshGuide(this)" aria-label="Reset all observations" title="Reset all observations"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" height="48px" width="48px" fill="currentColor"><path d="M9.8,31.45q-1-1.8-1.4-3.63T8,24.1q0-6.55 4.73-11.28T24,8.1h2.15l-4-4L24.1,2.15L31.55,9.6L24.1,17.05l-2-2l3.95-3.95H24q-5.35,0-9.17,3.82T11,24.1q0,1.45 0.28,2.75t0.68,2.45L9.8,31.45ZM23.8,46l-7.45-7.45L23.8,31.1l1.95,1.95l-4,4H24q5.35,0 9.18-3.82T37,24.05q0-1.45-0.25-2.75T36,18.85l2.15-2.15q1,1.8 1.43,3.63T40,24.05q0,6.55-4.73,11.28T24,40.05H21.75l4,4L23.8,46Z"/></svg></button></nav></div></header>
+<main><div id=idview data-step="0"><div class="row top"><div><small>UNITED KINGDOM // FIELD GUIDE</small><h1>Bird Identifier</h1></div></div>
+<section><div class=box id=questions><div id=measure><div class=row><label for=size>Length</label><output id=sz for=size></output></div>
+<input type=range id=size min=0 max=100 step=0.1 value=50 oninput="setSize(sizeAt(+this.value),true)" onchange="finishDrag()">
+<div class="scale sizeScale"><button onclick="setSize(9)">Goldcrest</button><button onclick="setSize(16)">House<br>Sparrow</button><button onclick="setSize(32)">Collared<br>Dove</button><button onclick="setSize(55)">Mallard</button><button onclick="setSize(101)">Canada<br>Goose</button></div>
+<button class="phoneOnly primary" onclick="stepTo(1)">Colour →</button></div>
+<div class=board><div id=swTop class=swatches></div><canvas width=960 height=570 id=bird aria-label="Bird colour map in three-quarter view. Choose a square to edit a patch."></canvas><div class=swatches id=swBottom></div><svg id=leaders aria-hidden=true></svg></div>
+<div id=paintPanel><button class="primary phoneOnly" style="width:100%" onclick="stepTo(2)">Shape →</button></div>
+<div id=formPanel><div id=shape></div></div><div id=cluePanel><h3>Habitat, type & season</h3><div id=context></div></div>
+</div><div id=matchPanel><div class=row><h2 id=heading>Species cards</h2><small>256 profiles</small></div><div id=results></div></div></section><button id=liveBird hidden onclick="stepTo(4)" title="View closest matches"></button><div id=dock role=group aria-label="Identification steps"><button class=on onclick="stepTo(0)">Size</button><button onclick="stepTo(1)">Colour</button><button onclick="stepTo(2)">Shape</button><button onclick="stepTo(3)">Clues</button><button onclick="stepTo(4)">Matches</button></div></div>
+<div id=names hidden><h1>UK checklist</h1><div class=listTools><select id=areaFilter aria-label="List" onchange="catalog()"><option value=all>All birds</option><option value=saved>★ Saved</option></select><select id=statusFilter aria-label="Season" onchange="catalog()"><option value=all>All seasons</option><option value=e>Year-round</option><option value=s>Summer</option><option value=w>Winter</option><option value=m>Passage</option></select></div><input id=search type=search aria-label="Search checklist" placeholder="Search UK bird names" oninput="catalog()"><div class="row totals"><p id=count></p><a href="https://www.bto.org/learn/about-birds/birdfacts" target=_blank>BTO BirdFacts ↗</a></div><div id=library></div></div>
+</main>
+<dialog id=clueDialog aria-labelledby=clueTitle><div class=row><h2 id=clueTitle></h2><button type=button autofocus onclick="this.closest('dialog').close()">Close</button></div><dl id=clueList></dl></dialog>
+<dialog id=picker aria-labelledby=patch><div class=row><h2 id=patch></h2></div>
+<div class=wrap id=paints><button type=button id=rgbToggle title="Custom RGB colour" aria-label="Custom RGB colour" aria-controls=rgbPanel aria-expanded=false onclick="toggleRGB()"><span class=colourWheel aria-hidden=true></span></button></div>
+<div id=rgbPanel hidden><div class=rgbHead><span id=rgbSample></span><div><b id=rgbValue></b><span id=rgbFamily class=muted></span></div></div><div id=spectrum><canvas id=hues width=300 height=300 tabindex=0 aria-label="Colour square. Arrow keys change hue and lightness"></canvas><span id=cursorRing></span></div><div id=fine><label>Red<input type=number aria-label="Red" inputmode=numeric min=0 max=255 oninput="rgbChange()" onchange="this.value=Math.min(255,Math.max(0,Math.round(+this.value)))"></label><label>Green<input type=number aria-label="Green" inputmode=numeric min=0 max=255 oninput="rgbChange()" onchange="this.value=Math.min(255,Math.max(0,Math.round(+this.value)))"></label><label>Blue<input type=number aria-label="Blue" inputmode=numeric min=0 max=255 oninput="rgbChange()" onchange="this.value=Math.min(255,Math.max(0,Math.round(+this.value)))"></label></div><button class=primary onclick="applyRGB()">Add colour</button></div><div class=pickerFooter><button type=button onclick="picker.close()">Close</button></div></dialog>
+<dialog id=callBox aria-labelledby=callName><div class=row><h3 id=callName></h3><button onclick="callBox.close()">Close</button></div><p id=callCredit></p><audio id=callAudio controls preload=none></audio><p id=callMessage role=status></p><div class=callLinks><a id=callSource target=_blank rel=noopener></a><a id=callLicence target=_blank rel=noopener></a></div></dialog>
+<dialog id=photoBox><div class=row><h3 id=photoName></h3><button onclick="photoBox.close()">Close</button></div><img id=largePhoto alt=""><p id=credit></p><a target=_blank id=sourceLink>Photo source ↗</a></dialog>
+<script>
 const groups={p:'Perching / ground',f:'Finch-like',q:'Tree climber or kingfisher',i:'Swift / swallow',r:'Raptor / owl',a:'Wader',h:'Heron / crane',d:'Swimming bird',g:'Goose / swan',t:'Gull / tern',s:'Other seabird'}
 const habitats={j:'Garden / town',w:'Woodland',o:'Open country',l:'Fresh water',r:'Reedbed',m:'Mudflat',c:'Coast / sea',u:'Upland'}
 const seasons={s:'Summer',w:'Winter',m:'Passage'}
 const shapes={p:'0000102',f:'1010102',q:'1120101',i:'0000230',r:'1030112',a:'1101003',h:'1222004',d:'1171001',g:'1172102',t:'1121102',s:'1131101'}
-function field(id,label,opts,box='fields'){
- $(box).insertAdjacentHTML('beforeend','<label>'+label+'<select id="'+id+'"><option value="">Unsure</option>'+Object.entries(opts).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')+'</select></label>')
-}
-field('hab','Habitat',habitats);field('season','Season',seasons)
-field('group','Bird type',groups)
-field('size','Approx. length',{10:'10 cm · Wren',15:'15 cm · Robin',22:'22 cm · Starling',30:'30 cm · Dove',42:'42 cm · Pigeon',55:'55 cm · Mallard',80:'80 cm · Goose',100:'1 m · Heron',150:'1.5 m · Swan'})
-field('bill','Bill',['Fine','Cone','Dagger','Hooked','Upturned','Downcurved','Spoon','Duck'],'shape')
-field('legs','Legs',['Very short','Short','Medium','Long','Very long'],'shape')
-field('tail','Tail',['Short','Medium','Long'],'shape')
-field('reach','Bill vs head',['Short','Similar','Longer'],'shape')
-function update(){
- lengthCm=+$('size').value||null
- chosen.fill(null)
- if($('group').value)Object.assign(chosen,[...shapes[$('group').value]].map(Number))
- for(let [i,id] of [[2,'bill'],[6,'legs'],[4,'tail'],[1,'reach']])if($(id).value!=='')chosen[i]=+$(id).value
- draw();render()
-}
-function pick(i){active=i;controls()}
-function controls(){
- $('zones').innerHTML=zones.map((n,i)=>'<button aria-pressed="'+(active===i)+'" onclick="pick('+i+')">'+colors[i].map(c=>'<i style="background:'+colourCode(c)+'"></i>').join('')+n+'</button>').join('')
- $('paint').innerHTML=Object.entries(palette).map(([c,[n,h]])=>'<button data-c="'+c+'" aria-pressed="'+colors[active].includes(c)+'"><i style="background:'+h+'"></i>'+n+'</button>').join('')
- $('clear').textContent='Clear '+zones[active].toLowerCase()
-}
-$('paint').onclick=e=>{let c=e.target.closest('button')?.dataset.c;if(!c)return;let a=colors[active];if(a.includes(c))a.splice(a.indexOf(c),1);else a.push(c);controls();update()}
-$('clear').onclick=()=>{colors[active]=[];controls();update()}
-const near={ob:.7,of:.6,or:.65,oy:.4,os:.1,ks:.65,ws:.65,wf:.75,bf:.75,bs:.5,bk:.35,fy:.65,fs:.4,yg:.55,bg:.45,uv:.65,ug:.4,rv:.4,su:.35,ku:.35,kv:.35}
-const fit=(a,b)=>a===b?1:near[a+b]||near[b+a]||0
-function score(p){
- let sum=0,total=0,good=[],poor=[]
- function add(label,v,w){sum+=v*w;total+=w;(v>=.75?good:poor).push(label)}
- if(lengthCm)add('Size',Math.exp(-3*Math.log(lengthCm/p.cm)**2),3)
- if($('group').value)add('Type',+($('group').value===p.g),4)
- if($('hab').value)add('Habitat',+p.h.includes($('hab').value),2)
- if($('season').value)add('Season',p.s==='e'||p.s===$('season').value?1:.2,1)
- for(let [i,id] of [[2,'bill'],[6,'legs'],[4,'tail'],[1,'reach']])if($(id).value!=='')add(id,i===2?+(p.shape[i]===chosen[i]):Math.max(0,1-.6*Math.abs(p.shape[i]-chosen[i])),i===2?3:2)
- colors.forEach((cs,i)=>{if(cs.length)add(zones[i],Math.max(...cs.flatMap(a=>[...p.c[i]].map(b=>fit(a,b)))),i>=9?4:p.approx&&[1,2,4,5,7,8].includes(i)?1:3)})
- return {p,v:total?Math.round(100*sum/total):null,good,poor}
-}
-const norm=s=>s.toLowerCase().replace(/[^a-z]/g,'')
-function render(reset=true){
- if(reset)limit=12
- const q=norm($('query').value)
- let rows=birds.filter(p=>(!only||seen.has(p.name))&&(norm(p.name).includes(q)||norm(p.alias).includes(q))).map(score).sort((a,b)=>b.v-a.v||(a.v===null?0:b.p.common-a.p.common))
- const first=rows[0],top=rows.slice(0,5)
- let next=zones.map((n,i)=>[n,colors[i].length?0:new Set(top.map(x=>x.p.c[i])).size]).sort((a,b)=>b[1]-a[1])[0]
- $('hint').textContent=!first?'No birds here. Try another name or clear Saved.':first.v===null?rows.length+' birds · Select clues to rank the list.':'Ranked by clue agreement'+(next[1]>1?' · Check the '+next[0].toLowerCase()+' next.':'')
- $('jump').textContent=first?'View results · '+(first.v===null?rows.length+' birds':first.p.name+' '+first.v+'%'):'No matches'
- if($('matches').getBoundingClientRect().top<60)$('jump').textContent='↑ Adjust clues'
- $('saved').textContent=(only?'★ ':'☆ ')+'Saved '+seen.size
- $('saved').setAttribute('aria-pressed',only)
- $('more').hidden=limit>=rows.length
- $('results').innerHTML=rows.slice(0,limit).map(({p,v,good,poor})=>`<article><div class=row><div><small>${p.cm} cm · ${seasons[p.s]||'Year-round'} ${v===null?'':' · '+v+'% fit'}</small><h2>${p.name}</h2></div><button aria-label="Save ${p.name}" aria-pressed="${seen.has(p.name)}" onclick="star(${p.i})">${seen.has(p.name)?'★':'☆'}</button></div><p>${p.tip}.</p><small>${good.length?'Matches '+good.join(', '):''} ${poor.length?' · Check '+poor.join(', '):''}</small><details><summary>Field notes, photos &amp; calls</summary><p>${[...p.h].map(c=>habitats[c]).join(' · ')}</p>${[0,3,6,9,10].map(i=>'<small>'+zones[i]+' · '+[...p.c[i]].map(c=>palette[c][0]).join(', ')+'</small>').join('')}<br><a target="_blank" rel="noopener" href="https://www.bto.org/learn/about-birds/birdfacts/${p.slug}">BTO BirdFacts</a><a target="_blank" rel="noopener" href="https://www.rspb.org.uk/birds-and-wildlife/${p.slug}">RSPB guide</a><a target="_blank" rel="noopener" href="https://xeno-canto.org/explore?query=${encodeURIComponent(p.name.replace('Pied/White','White'))}">Calls</a></details></article>`).join('')
-}
-function star(i){let n=birds[i].name;seen.has(n)?seen.delete(n):seen.add(n);try{localStorage.ukBirds=JSON.stringify([...seen])}catch{$('notice').textContent='Storage unavailable. Saves are temporary.'}render(false)}
-$('more').onclick=()=>{limit+=12;render(false)}
-$('saved').onclick=()=>{only=!only;render()}
-$('query').oninput=()=>render()
-$('jump').onclick=()=>$($('matches').getBoundingClientRect().top<60?'fields':'matches').scrollIntoView()
-window.onscroll=()=>{if($('matches').getBoundingClientRect().top<60)$('jump').textContent='↑ Adjust clues';else if($('jump').textContent.startsWith('↑'))$('jump').textContent='View results'}
-$('reset').onclick=()=>{document.querySelectorAll('select,input').forEach(e=>e.value='');colors.forEach(a=>a.length=0);only=false;pick(3);update()}
-document.querySelectorAll('select').forEach(e=>e.onchange=update)
-// name | typical length (cm), group, habitats, season | head chest wing bill legs | field clue
 const raw=`Arctic Skua|45scs bk fw b k k Pointed central tail feathers
 Arctic Tern|35tcs kw w s r r Long streamers and short red bill
 Avocet|43awm kw w kw k u Sweeps upturned bill sideways
@@ -341,7 +647,7 @@ Wryneck|17qwm b b b b s Mottled grey brown and dark back stripe
 Yellow Wagtail|16pos gy y g k k Shorter tail than Grey Wagtail
 Yellow-legged Gull|60tce w w s y y Yellow legs and dark grey mantle
 Yellowhammer|17foe y y b f b Yellow head and chestnut rump`
-const birds=raw.split('\n').map((line,i)=>{
+const uk=raw.split('\n').map((line,i)=>{
  const [name,row]=line.split('|'),[code,head,chest,wing,bill,legs,...words]=row.split(' ')
  const [,cm,g,h,s]=code.match(/^(\d+)(.)(.+)(.)$/)
  const shape=[...shapes[g]].map(Number)
@@ -359,6 +665,92 @@ const birds=raw.split('\n').map((line,i)=>{
  const special={206:'b b f f w b b b b b r',44:'k k k k k k k k k w g',251:'b b f f f b b b b b f',181:'b o o o wf b b b b k b',22:'u wk k y y g u g u k u',84:'k wk k yk y g su g s k u',20:'kb kb kb kb kb kb kb kb kb ybo b',111:'u ou w o o u u u u ko r',133:'k k k k w k kuw k kg k k',74:'kw r w f w b ky w k f b',147:'u uk w o o u u u u k o',104:'sb bf kf sf sf b b b b kf b',134:'gb gb gb ob sf b bu b kb yo o',250:'s s sw s s s sw s s y r',153:'kw w kw kw w ks kw s k k k',94:'s s kw y y s k y k k r',103:'k k w w w k k w k k f',115:'k kw k k w g g w w k r',213:'kv kv kv kv kv kg kg kg k ky r',165:'s s o o o o okw o o y y'}
  return {i,approx:!special[i],common:+[20,22,84,104,133,134,181,213,250].includes(i),name,cm:+cm,g,h,s,shape,c:special[i]?.split(' ')||c,tip:words.join(' '),alias:({153:'Pied Wagtail',103:'Common House Martin',182:'Feral Pigeon',26:'Common Buzzard',218:'Barn Swallow',181:'European Robin',20:'Common Blackbird',22:'Eurasian Blue Tit'})[i]||'',slug:name.toLowerCase().replaceAll("'","").replaceAll(' ','-').replace('pied/white','pied')}
 })
+const traits={
+Build:'Slender|Medium|Stocky',
+'Bill vs head':'Short|About equal|Longer',
+'Bill shape':'Fine|Cone|Dagger|Hooked|Upturned|Downcurved|Spoon|Broad duck',
+Neck:'Short|Medium|Long',
+'Tail length':'Short|Medium|Long',
+'Tail tip':'Square|Rounded|Shallow fork|Deep fork|Pointed',
+Legs:'Very short|Short|Medium|Long|Very long',
+Feet:'Perching|Long toes|Webbed|Talons|Lobed',
+Wings:'Pointed|Rounded|Broad|Fingered',
+Place:'Trees|Reeds|Open air|Mudflat|Pond|Channel',
+Action:'Flitting|Insectivore|Perching|Diving|Picking|Sweeping|Dabbling|Soaring|Stalking',
+Mark:'Eye-ring|Throat patch|Crest|Wing panel|Cap|Mask|Breast band|Streaks|Wing bars|Eyebrow|Contrasting flanks'}
+const zones='Crown,Face,Throat,Breast,Belly,Back,Wing,Rump,Tail,Bill,Legs'.split(',')
+const palette={Black:'#25292a',White:'#ffffff',Grey:'#969fa3',Brown:'#825636',Buff:'#dfc695',Chestnut:'#a94b24',Red:'#df4330',Pink:'#ef9fa6',Orange:'#f3922b',Yellow:'#efcd30',Green:'#638749',Blue:'#2881b9',Purple:'#79598e'}
+const key='KWSBFCRPOYGUV'
+
+delete traits.Place;delete traits.Action;delete traits.Mark
+traits.Habitat=Object.values(habitats).join('|')
+traits['Bird type']=Object.values(groups).join('|')
+traits.Season='Summer|Winter|Passage|Year-round'
+const profiles=uk.map(p=>{
+ const t=p.shape.slice()
+ t[7]=({r:3,g:2,d:2,t:2,s:2,h:1,a:1})[p.g]??0
+ t[8]=({r:3,g:2,d:0,t:0,s:0,h:2,a:0,i:0})[p.g]??1
+ t[9]=[...p.h].map(x=>Object.keys(habitats).indexOf(x))
+ t[10]=Object.keys(groups).indexOf(p.g)
+ t[11]=p.s==='e'?[0,1,2,3]:['s','w','m'].indexOf(p.s)
+ return {...p,id:p.i,t,lo:p.cm,hi:p.cm,bird:[p.alias||p.name,seasons[p.s]||'Year-round','','',p.name],c:p.c.map(v=>[...v].map(k=>Object.keys(palette)[key.indexOf(k.toUpperCase())]))}
+})
+const birds=profiles.map(p=>p.bird)
+const seen=new Set()
+try{JSON.parse(localStorage.ukBirds||'[]').forEach(x=>seen.add(x))}catch{}
+const lookup=new Map(profiles.map((p,i)=>[p.bird,i]))
+// Original vector artwork from the approved identification sheet.
+const optionArt={
+ "2": [
+  "<defs><linearGradient id=\"plumage0\" x1=\"0\" y1=\"0\" x2=\"0.25\" y2=\"1\"><stop stop-color=\"#83a695\"/><stop offset=\".64\" stop-color=\"#597e70\"/><stop offset=\"1\" stop-color=\"#365b50\"/></linearGradient><linearGradient id=\"keratin0\" gradientUnits=\"userSpaceOnUse\" x1=\"-33\" x2=\"4\"><stop stop-color=\"#658978\"/><stop offset=\".52\" stop-color=\"#a3c1b1\"/><stop offset=\"1\" stop-color=\"#c4dbcf\"/></linearGradient></defs><path fill=\"url(#plumage0)\" d=\"M-94 43 C-87 32 -81 25 -81 8 C-81 -19 -67 -36 -46 -36 C-25 -36 -27 -5.618 -21 -5 L-21 6 C-28 8 -35 19 -32 29 C-30 36 -26 40 -25 44 Q-58 53 -94 43Z\"/><path fill=\"url(#keratin0)\" d=\"M-21 -5L47 2L-21 6 Q-38 0 -21 -5Z\"/><circle cx=\"-43\" cy=\"-10\" r=\"7.6\" fill=\"#c4dbcf\"/><circle cx=\"-43\" cy=\"-10\" r=\"4.65\" fill=\"#11241d\"/>",
+  "<defs><linearGradient id=\"plumage1\" x1=\"0\" y1=\"0\" x2=\"0.25\" y2=\"1\"><stop stop-color=\"#83a695\"/><stop offset=\".64\" stop-color=\"#597e70\"/><stop offset=\"1\" stop-color=\"#365b50\"/></linearGradient><linearGradient id=\"keratin1\" gradientUnits=\"userSpaceOnUse\" x1=\"-33\" x2=\"4\"><stop stop-color=\"#658978\"/><stop offset=\".52\" stop-color=\"#a3c1b1\"/><stop offset=\"1\" stop-color=\"#c4dbcf\"/></linearGradient></defs><path fill=\"url(#plumage1)\" d=\"M-94 43 C-87 32 -81 25 -81 8 C-81 -19 -67 -36 -46 -36 C-25 -36 -27 -17.082 -24 -15 L-23 17 C-28 19 -35 19 -32 29 C-30 36 -26 40 -25 44 Q-58 53 -94 43Z\"/><path fill=\"url(#keratin1)\" d=\"M-24 -15L25 2L-23 17 Q-38 0 -24 -15Z\"/><circle cx=\"-43\" cy=\"-10\" r=\"7.6\" fill=\"#c4dbcf\"/><circle cx=\"-43\" cy=\"-10\" r=\"4.65\" fill=\"#11241d\"/>",
+  "<defs><linearGradient id=\"plumage2\" x1=\"0\" y1=\"0\" x2=\"0.25\" y2=\"1\"><stop stop-color=\"#83a695\"/><stop offset=\".64\" stop-color=\"#597e70\"/><stop offset=\"1\" stop-color=\"#365b50\"/></linearGradient><linearGradient id=\"keratin2\" gradientUnits=\"userSpaceOnUse\" x1=\"-33\" x2=\"4\"><stop stop-color=\"#658978\"/><stop offset=\".52\" stop-color=\"#a3c1b1\"/><stop offset=\"1\" stop-color=\"#c4dbcf\"/></linearGradient></defs><path fill=\"url(#plumage2)\" d=\"M-94 43 C-87 32 -81 25 -81 8 C-81 -19 -67 -36 -46 -36 C-25 -36 -27 -11.624 -22 -11 L-22 11 C-28 13 -35 19 -32 29 C-30 36 -26 40 -25 44 Q-58 53 -94 43Z\"/><path fill=\"url(#keratin2)\" d=\"M-22 -11L93 1L-22 11 Q-38 0 -22 -11Z\"/><circle cx=\"-43\" cy=\"-10\" r=\"7.6\" fill=\"#c4dbcf\"/><circle cx=\"-43\" cy=\"-10\" r=\"4.65\" fill=\"#11241d\"/>",
+  "<defs><linearGradient id=\"plumage3\" x1=\"0\" y1=\"0\" x2=\"0.25\" y2=\"1\"><stop stop-color=\"#83a695\"/><stop offset=\".64\" stop-color=\"#597e70\"/><stop offset=\"1\" stop-color=\"#365b50\"/></linearGradient><linearGradient id=\"keratin3\" gradientUnits=\"userSpaceOnUse\" x1=\"-33\" x2=\"4\"><stop stop-color=\"#658978\"/><stop offset=\".52\" stop-color=\"#a3c1b1\"/><stop offset=\"1\" stop-color=\"#c4dbcf\"/></linearGradient></defs><path fill=\"url(#plumage3)\" d=\"M-94 43 C-87 32 -81 25 -81 8 C-81 -19 -67 -36 -46 -36 C-25 -36 -27 -9.62 -24 -11 L-22 11 C-28 13 -35 19 -32 29 C-30 36 -26 40 -25 44 Q-58 53 -94 43Z\"/><path fill=\"url(#keratin3)\" d=\"M-24 -11C10 -19 25 -5 12 23Q10 6 -6 7L-22 11 Q-38 0 -24 -11Z\"/><circle cx=\"-43\" cy=\"-10\" r=\"7.6\" fill=\"#c4dbcf\"/><circle cx=\"-43\" cy=\"-10\" r=\"4.65\" fill=\"#11241d\"/>",
+  "<defs><linearGradient id=\"plumage4\" x1=\"0\" y1=\"0\" x2=\"0.25\" y2=\"1\"><stop stop-color=\"#83a695\"/><stop offset=\".64\" stop-color=\"#597e70\"/><stop offset=\"1\" stop-color=\"#365b50\"/></linearGradient><linearGradient id=\"keratin4\" gradientUnits=\"userSpaceOnUse\" x1=\"-33\" x2=\"4\"><stop stop-color=\"#658978\"/><stop offset=\".52\" stop-color=\"#a3c1b1\"/><stop offset=\"1\" stop-color=\"#c4dbcf\"/></linearGradient></defs><path fill=\"url(#plumage4)\" d=\"M-94 43 C-87 32 -81 25 -81 8 C-81 -19 -67 -36 -46 -36 C-25 -36 -27 -5.42 -21 -5 L-21 5 C-28 7 -35 19 -32 29 C-30 36 -26 40 -25 44 Q-58 53 -94 43Z\"/><path fill=\"url(#keratin4)\" d=\"M-21 -5Q43 3 91 -28Q61 3 -21 5 Q-38 0 -21 -5Z\"/><circle cx=\"-43\" cy=\"-10\" r=\"7.6\" fill=\"#c4dbcf\"/><circle cx=\"-43\" cy=\"-10\" r=\"4.65\" fill=\"#11241d\"/>",
+  "<defs><linearGradient id=\"plumage5\" x1=\"0\" y1=\"0\" x2=\"0.25\" y2=\"1\"><stop stop-color=\"#83a695\"/><stop offset=\".64\" stop-color=\"#597e70\"/><stop offset=\"1\" stop-color=\"#365b50\"/></linearGradient><linearGradient id=\"keratin5\" gradientUnits=\"userSpaceOnUse\" x1=\"-33\" x2=\"4\"><stop stop-color=\"#658978\"/><stop offset=\".52\" stop-color=\"#a3c1b1\"/><stop offset=\"1\" stop-color=\"#c4dbcf\"/></linearGradient></defs><path fill=\"url(#plumage5)\" d=\"M-94 43 C-87 32 -81 25 -81 8 C-81 -19 -67 -36 -46 -36 C-25 -36 -27 -6 -21 -6 L-21 6 C-28 8 -35 19 -32 29 C-30 36 -26 40 -25 44 Q-58 53 -94 43Z\"/><path fill=\"url(#keratin5)\" d=\"M-21 -6Q65 -8 91 35Q61 0 -21 6 Q-38 0 -21 -6Z\"/><circle cx=\"-43\" cy=\"-10\" r=\"7.6\" fill=\"#c4dbcf\"/><circle cx=\"-43\" cy=\"-10\" r=\"4.65\" fill=\"#11241d\"/>",
+  "<defs><linearGradient id=\"plumage6\" x1=\"0\" y1=\"0\" x2=\"0.25\" y2=\"1\"><stop stop-color=\"#83a695\"/><stop offset=\".64\" stop-color=\"#597e70\"/><stop offset=\"1\" stop-color=\"#365b50\"/></linearGradient><linearGradient id=\"keratin6\" gradientUnits=\"userSpaceOnUse\" x1=\"-33\" x2=\"4\"><stop stop-color=\"#658978\"/><stop offset=\".52\" stop-color=\"#a3c1b1\"/><stop offset=\"1\" stop-color=\"#c4dbcf\"/></linearGradient></defs><path fill=\"url(#plumage6)\" d=\"M-94 43 C-87 32 -81 25 -81 8 C-81 -19 -67 -36 -46 -36 C-25 -36 -27 -5.09 -21 -5 L-21 5 C-28 7 -35 19 -32 29 C-30 36 -26 40 -25 44 Q-58 53 -94 43Z\"/><path fill=\"url(#keratin6)\" d=\"M-21 -5L49 -4C62 -4 64 -14 79 -13C99 -12 99 13 79 13C65 14 63 5 49 5L-21 5 Q-38 0 -21 -5Z\"/><circle cx=\"-43\" cy=\"-10\" r=\"7.6\" fill=\"#c4dbcf\"/><circle cx=\"-43\" cy=\"-10\" r=\"4.65\" fill=\"#11241d\"/>",
+  "<defs><linearGradient id=\"plumage7\" x1=\"0\" y1=\"0\" x2=\"0.25\" y2=\"1\"><stop stop-color=\"#83a695\"/><stop offset=\".64\" stop-color=\"#597e70\"/><stop offset=\"1\" stop-color=\"#365b50\"/></linearGradient><linearGradient id=\"keratin7\" gradientUnits=\"userSpaceOnUse\" x1=\"-33\" x2=\"4\"><stop stop-color=\"#658978\"/><stop offset=\".52\" stop-color=\"#a3c1b1\"/><stop offset=\"1\" stop-color=\"#c4dbcf\"/></linearGradient></defs><path fill=\"url(#plumage7)\" d=\"M-94 43 C-87 32 -81 25 -81 8 C-81 -19 -67 -36 -46 -36 C-25 -36 -27 -11.54 -23 -11 L-24 10 C-28 12 -35 19 -32 29 C-30 36 -26 40 -25 44 Q-58 53 -94 43Z\"/><path fill=\"url(#keratin7)\" d=\"M-23 -11Q4 -6 32 -10Q63 -13 70 1Q70 17 34 13L-24 10 Q-38 0 -23 -11Z\"/><circle cx=\"-43\" cy=\"-10\" r=\"7.6\" fill=\"#c4dbcf\"/><circle cx=\"-43\" cy=\"-10\" r=\"4.65\" fill=\"#11241d\"/>"
+ ],
+ "5": ["<path d=\"M-29 -52L-57 48Q-57 52 -52 52H52Q57 52 57 48L29 -52Z\"/><path d=\"M-18 -45L-32 47M18 -45L32 47M0 -45V47\" fill=\"none\" stroke=\"#597e70\" stroke-width=\"3.5\"/><path d=\"M-28 -52Q0 -42 28 -52L24 -33Q0 -21 -24 -33Z\" fill=\"#86ac99\"/>", "<path d=\"M-29 -52L-56 30C-37 62 37 62 56 30L29 -52Z\"/><path d=\"M-18 -45L-32 40M18 -45L32 40M0 -45V47\" fill=\"none\" stroke=\"#597e70\" stroke-width=\"3.5\"/><path d=\"M-28 -52Q0 -42 28 -52L24 -33Q0 -21 -24 -33Z\" fill=\"#86ac99\"/>", "<path d=\"M-29 -52L-57 52Q-27 48 0 25Q27 48 57 52L29 -52Z\"/><path d=\"M-18 -45L-32 38M18 -45L32 38M0 -45V20\" fill=\"none\" stroke=\"#597e70\" stroke-width=\"3.5\"/><path d=\"M-28 -52Q0 -42 28 -52L24 -33Q0 -21 -24 -33Z\" fill=\"#86ac99\"/>", "<path d=\"M-29 -52Q-41 -5 -68 53Q-30 35 0 -15Q30 35 68 53Q41 -5 29 -52Z\"/><path d=\"M-18 -45L-32 14M18 -45L32 14M0 -45V-21\" fill=\"none\" stroke=\"#597e70\" stroke-width=\"3.5\"/><path d=\"M-28 -52Q0 -42 28 -52L24 -33Q0 -21 -24 -33Z\" fill=\"#86ac99\"/>", "<path d=\"M-29 -52L-52 7Q-30 35 0 55Q30 35 52 7L29 -52Z\"/><path d=\"M-18 -45L-32 21M18 -45L32 21M0 -45V47\" fill=\"none\" stroke=\"#597e70\" stroke-width=\"3.5\"/><path d=\"M-28 -52Q0 -42 28 -52L24 -33Q0 -21 -24 -33Z\" fill=\"#86ac99\"/>"],
+ "7": [
+  "<g transform=\"translate(0 11) rotate(-47)\"><path d=\"M0 0V-35.28\" stroke=\"#bfd5c9\" stroke-width=\"6\"/></g><g transform=\"translate(0 11) rotate(0)\"><path d=\"M0 0V-42\" stroke=\"#bfd5c9\" stroke-width=\"6\"/></g><g transform=\"translate(0 11) rotate(47)\"><path d=\"M0 0V-35.28\" stroke=\"#bfd5c9\" stroke-width=\"6\"/></g><g transform=\"translate(0 11) rotate(163)\"><path d=\"M0 0V-27\" stroke=\"#bfd5c9\" stroke-width=\"6\"/></g>",
+  "<g transform=\"translate(0 11) rotate(-47)\"><path d=\"M0 0V-54.6\" stroke=\"#bfd5c9\" stroke-width=\"4\"/></g><g transform=\"translate(0 11) rotate(0)\"><path d=\"M0 0V-65\" stroke=\"#bfd5c9\" stroke-width=\"4\"/></g><g transform=\"translate(0 11) rotate(47)\"><path d=\"M0 0V-54.6\" stroke=\"#bfd5c9\" stroke-width=\"4\"/></g><g transform=\"translate(0 11) rotate(163)\"><path d=\"M0 0V-27\" stroke=\"#bfd5c9\" stroke-width=\"4\"/></g>",
+  "<path d=\"M0 11L-42 -25Q-19 -21 0 -48Q19 -21 42 -25Z\" fill=\"#94b6a5\"/><g transform=\"translate(0 11) rotate(-47)\"><path d=\"M0 0V-47.04\" stroke=\"#bfd5c9\" stroke-width=\"5\"/></g><g transform=\"translate(0 11) rotate(0)\"><path d=\"M0 0V-56\" stroke=\"#bfd5c9\" stroke-width=\"5\"/></g><g transform=\"translate(0 11) rotate(47)\"><path d=\"M0 0V-47.04\" stroke=\"#bfd5c9\" stroke-width=\"5\"/></g><g transform=\"translate(0 11) rotate(163)\"><path d=\"M0 0V-27\" stroke=\"#bfd5c9\" stroke-width=\"5\"/></g>",
+  "<g transform=\"translate(0 11) rotate(-47)\"><path d=\"M0 0V-27.72\" stroke=\"#bfd5c9\" stroke-width=\"12\"/><path d=\"M-6 -32Q-4 -55 18 -49Q4 -44 6 -31Z\"/></g><g transform=\"translate(0 11) rotate(0)\"><path d=\"M0 0V-33\" stroke=\"#bfd5c9\" stroke-width=\"12\"/><path d=\"M-6 -32Q-4 -55 18 -49Q4 -44 6 -31Z\"/></g><g transform=\"translate(0 11) rotate(47)\"><path d=\"M0 0V-27.72\" stroke=\"#bfd5c9\" stroke-width=\"12\"/><path d=\"M-6 -32Q-4 -55 18 -49Q4 -44 6 -31Z\"/></g><g transform=\"translate(0 11) rotate(163)\"><path d=\"M0 0V-27\" stroke=\"#bfd5c9\" stroke-width=\"12\"/><path d=\"M-6 -32Q-4 -55 18 -49Q4 -44 6 -31Z\"/></g>",
+  "<g transform=\"translate(0 11) rotate(-47)\"><path d=\"M0 0V-39.48\" stroke=\"#bfd5c9\" stroke-width=\"4\"/><path d=\"M0 -3Q-16 -12 -3 -18Q-15 -31 0 -35Q-10 -42 0 -48Q10 -42 0 -35Q15 -31 3 -18Q16 -12 0 -3Z\"/></g><g transform=\"translate(0 11) rotate(0)\"><path d=\"M0 0V-47\" stroke=\"#bfd5c9\" stroke-width=\"4\"/><path d=\"M0 -3Q-16 -12 -3 -18Q-15 -31 0 -35Q-10 -42 0 -48Q10 -42 0 -35Q15 -31 3 -18Q16 -12 0 -3Z\"/></g><g transform=\"translate(0 11) rotate(47)\"><path d=\"M0 0V-39.48\" stroke=\"#bfd5c9\" stroke-width=\"4\"/><path d=\"M0 -3Q-16 -12 -3 -18Q-15 -31 0 -35Q-10 -42 0 -48Q10 -42 0 -35Q15 -31 3 -18Q16 -12 0 -3Z\"/></g><g transform=\"translate(0 11) rotate(163)\"><path d=\"M0 0V-27\" stroke=\"#bfd5c9\" stroke-width=\"4\"/><path d=\"M0 -3Q-16 -12 -3 -18Q-15 -31 0 -35Q-10 -42 0 -48Q10 -42 0 -35Q15 -31 3 -18Q16 -12 0 -3Z\"/></g>"
+ ],
+ "8": [
+  "<path d=\"M-80 -5Q-28 -40 87 -44Q32 -18 6 20Q-35 31 -80 26Z\"/>",
+  "<path d=\"M-80 -10Q-42 -36 34 -36C91 -36 93 -4 57 17Q15 42 -80 29Z\"/>",
+  "<path d=\"M-80 -22Q-4 -45 58 -38Q83 -26 79 24Q48 42 -80 36Z\"/>",
+  "<path d=\"M-80 -12Q-33 -31 4 -32L65 -54Q80 -54 36 -29L81 -39Q100 -36 44 -16L86 -20Q97 -15 46 -3L82 -1Q94 6 42 10L72 18Q77 29 29 24L5 31Q-39 39 -80 29Z\"/>"
+ ]
+}
+function optionIcon(i,j){
+ const box=i===7?'-84 -64 168 128':'-102 -63 204 126'
+ return '<svg aria-hidden="true" focusable="false" viewBox="'+box+'" fill="#bfd5c9" stroke-linejoin="round" stroke-linecap="round">'+optionArt[i][j]+'</svg>'
+}
+// Balance row counts, leaving the last row free to share space with a square info button.
+function arrangeRow(group,cols){
+ const buttons=group.children,n=buttons.length
+ if(!n)return
+ const rows=Math.ceil(n/cols)
+ let index=0
+ for(let row=0;row<rows;row++){
+  const count=Math.ceil((n-index)/(rows-row))
+  for(let j=0;j<count;j++)buttons[index++].style.setProperty('--row-size',count)
+ }
+}
+function arrangeTiles(panel){
+ const width=panel.clientWidth
+ if(!width)return
+ const cols=width>=475?5:width>=356?4:width>=258?3:2
+ for(const group of panel.querySelectorAll('.tiles'))arrangeRow(group,cols)
+}
+const tileObserver=new ResizeObserver(changes=>changes.forEach(({target})=>arrangeTiles(target)))
+tileObserver.observe(shape);tileObserver.observe(context)
+
+delete optionArt[9];delete optionArt[10];delete optionArt[11]
 const ctx=bird.getContext('2d')
 let W=960,H=570
 function blend(values,x){
@@ -428,7 +820,7 @@ function model(){
    oval(77-j*4,j*9-4,z,wing===3?61-j*3:68-j*7,8,10,.16+j*.035,6)
  }
  oval(hx,hy,0,head*1.08,head,head,0,(x,y)=>y<-head*.45+.006*x*x?0:y>head*.47-.005*x*x?2:1)
- if(chosen[11]===2)for(let j=0;j<4;j++)oval(hx+j*5,hy-head*.99,0,10,head*(.8-j*.1),12,.28+j*.09,0)
+ if(false)for(let j=0;j<4;j++)oval(hx+j*5,hy-head*.99,0,10,head*(.8-j*.1),12,.28+j*.09,0)
  const type=kind??0
  const length=head*blend([.67,2,3.15],bill??1)
  const count=Math.ceil(length/1.6)+6
@@ -547,7 +939,7 @@ let tmp,im,cx,paintKey
 function draw(drag=false){
  W=drag?480:960;H=drag?285:570
  const key=[W,angle,...chosen.slice(0,9),chosen[11]===2].join('|')
- if(last!==key){shade=model();outline=silhouette();void 0;last=key}
+ if(last!==key){shade=model();outline=silhouette();findTargets();last=key}
  const paint=key+JSON.stringify(colors)
  if(paint!==paintKey){
  if(!tmp||tmp.width!==W){tmp=document.createElement('canvas');tmp.width=W;tmp.height=H;cx=tmp.getContext('2d');im=cx.createImageData(W,H)}
@@ -564,8 +956,8 @@ function draw(drag=false){
  cx.putImageData(im,0,0);paintKey=paint
  }
  ctx.clearRect(0,0,960,570)
- let cm=Math.min(lengthCm??middleSize,60),scale=.63+.37*Math.log(cm/9)/Math.log(101/9)
- let type=0
+ let cm=lengthCm??middleSize,scale=.63+.37*Math.log(cm/9)/Math.log(101/9)
+ let [title,num,type]=nearest(cm)
  ctx.save();ctx.translate(473,245);ctx.scale(1.85*scale,1.85*scale)
  const darkGuide=document.documentElement.classList.contains('dark')
  ctx.strokeStyle=darkGuide?'rgba(174,201,191,.34)':'rgba(56,92,81,.32)'
@@ -607,10 +999,665 @@ function draw(drag=false){
  ctx.strokeStyle='#000'
  ctx.stroke(outline)
  ctx.restore()
- 
+ linkSwatches()
 }
 bird.onclick=e=>{if(W!==960)draw();let r=bird.getBoundingClientRect(),x=Math.floor(((e.clientX-r.left)*W/r.width-view[0])/view[2]),y=Math.floor(((e.clientY-r.top)*H/r.height-view[1])/view[2]);if(x<0||x>=W||y<0||y>=H)return;let n=hit[y*W+x];if(n>=0)pick(n>10?1:n)}
 
-controls();update()
-if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>$('offline').textContent='Guide offline ready').catch(()=>{})
+const refs=[['Goldcrest',9,0],['Blue Tit',12,6],['House Sparrow',16,11],['Starling',21,7],['Collared Dove',32,12],['Coot',38,1],['Avocet',43,2],['Magpie',46,4],['Buzzard',53,3],['Mallard',55,8],['Greylag Goose',83,5],['Golden Eagle',90,9],['White-tailed eagle',97,10],['Canada Goose',101,13]]
+const nearest=x=>refs.reduce((a,b)=>Math.abs(b[1]-x)<Math.abs(a[1]-x)?b:a)
+// The model renders the latest selection. Ranking uses every alternative once per trait.
+let lengthCm=null,colors,chosen,choices,sizes=[]
+function toggleOption(list,value,key=v=>v){
+ const index=list.findIndex(v=>key(v)===key(value))
+ if(index<0)list.push(value)
+ else list.splice(index,1)
+}
+function observedTrait(i){
+ return choices[i].map(v=>labels[i]?description(i,v):entries[i][1][v]).join(' / ')
+}
+const entries=Object.entries(traits).map(([n,x])=>[n,x.split('|')])
+const middleSize=32,anchors=[7,9,16,32,55,101,183],stops=[0,5,25,50,75,95,100]
+function project(value,from,to){
+ const x=Math.max(from[0],Math.min(value,from[from.length-1]))
+ const end=Math.max(1,from.findIndex(n=>n>=x))
+ return to[end-1]+(x-from[end-1])*(to[end]-to[end-1])/(from[end]-from[end-1])
+}
+function sizeAt(position){return Math.round(project(position,stops,anchors)*10)/10}
+function sizePosition(cm){return project(cm,anchors,stops)}
+function rangeText(p){return (p.lo===p.hi?p.lo:p.lo+'–'+p.hi)+' cm'}
+let previousStep=0,frame=0
+function toggleBird(){
+ if(idview.hidden){page(0);stepTo(previousStep);return}
+ stepTo(idview.dataset.step==='4'?previousStep:4)
+}
+const labels={
+ 0:['Slim','Lean','Average','Stocky','Plump'],
+ 1:['Stubby','Short','Head length','Long','Very long'],
+ 3:['Tucked','Short','Medium','Long','Swan-like'],
+ 4:['Stub','Short','Medium','Long','Trailing'],
+ 6:['Tiny','Short','Medium','Long','Stilt-like']
+}
+function description(i,x){return labels[i][Math.round(4*x/(entries[i][1].length-1))]}
+function scheduleDraw(shapeChanged=true){
+ queueRank()
+ // Length only changes the canvas transform. Reuse the full-resolution bird.
+ if(!frame)frame=requestAnimationFrame(()=>{frame=0;draw(shapeChanged)})
+}
+function finishDrag(){cancelAnimationFrame(frame);frame=0;rank();draw()}
+
+function stepTo(n){
+ if(n===4&&rankTimer)rank()
+ if(n!==4)previousStep=n
+ birdToggle.setAttribute('aria-expanded',String(n!==4))
+ idview.dataset.step=n
+ dock.querySelectorAll('button').forEach((b,i)=>{b.classList.toggle('on',n===i);b.setAttribute('aria-pressed',String(n===i))})
+
+
+ window.scrollTo(0,0)
+}
+function page(n){birdToggle.setAttribute("aria-expanded",String(!n&&idview.dataset.step!=="4"));idview.hidden=!!n;names.hidden=!n;namesToggle.classList.toggle('on',!!n);namesToggle.setAttribute('aria-pressed',String(!!n));if(n)catalog();scrollTo(0,0)}
+function resetAll(){if(idview.hidden)page(0);stepTo(0);colors=zones.map(()=>[]);chosen=entries.map(()=>null);choices=entries.map(()=>[]);controls();setSize(null)}
+const sizeButtons=document.querySelectorAll('.sizeScale button')
+function setSize(x,drag=false){
+ if(drag||x==null)sizes=x==null?[]:[x]
+ else toggleOption(sizes,x)
+ lengthCm=sizes.at(-1)??null
+ sizeButtons.forEach((button,i)=>{
+  const selected=sizes.includes(anchors[i+1])
+  button.classList.toggle('on',selected)
+  button.setAttribute('aria-pressed',String(selected))
+ })
+ if(!drag)size.value=sizePosition(lengthCm??middleSize)
+ sz.textContent=sizes.length>1?sizes.map(v=>nearest(v)[0]+' ≈ '+Math.round(v)+' cm').join(' / '):
+  nearest(lengthCm??middleSize)[0]+' · '+(lengthCm?'≈ '+Math.round(lengthCm)+' cm':'32 cm · unset')
+ size.setAttribute('aria-valuetext',sz.textContent)
+ if(drag)scheduleDraw(false);else finishDrag()
+}
+// Measure the gap to the nearest endpoint, relative to the observer's estimate.
+const sizeWeight=16
+const colourWeights=zones.map(zone=>zone==='Bill'||zone==='Legs'?9:6)
+function lengthFit(p){
+ if(!sizes.length)return {distance:0,level:'unseen',credit:0,factor:1}
+ let distance=Infinity
+ for(const cm of sizes){
+  const gap=Math.max(0,p.lo-cm,cm-p.hi)
+  distance=Math.min(distance,gap/cm)
+ }
+ if(distance<=.10+1e-9)return {distance,level:'match',credit:1,factor:1}
+ if(distance<=.25+1e-9)return {distance,level:'close',credit:Math.max(.25,1-5*(distance-.10)),factor:1}
+ // Reduce the contribution of other traits when size is implausible.
+ return {distance,level:'different',credit:0,factor:Math.max(0,2-4*distance)}
+}
+function combinedScore(fit,otherPoints,p){
+ // Only penalise opposite bill lengths when every selected alternative conflicts.
+ const bills=choices[billIndex]
+ const conflict=bills.length>0&&p.t[billIndex]!=null&&bills.every(v=>
+  Math.abs(billBands[bucket(billIndex,v)]-p.t[billIndex])===2)
+ return (sizeWeight*fit.credit+otherPoints*fit.factor)*(conflict ? 0.5 : 1)
+}
+const pairedTraits={1:'Bill',4:'Tail'}
+function pairSummary(i){
+ return [observedTrait(i),observedTrait(i+1).replace(/\bCone\b/g,'Conical')].filter(Boolean).join(' · ')||'Unset'
+}
+const clueHelp={
+ Place:{
+  Trees:'Among branches or foliage in woodland, a park or a garden.',
+  Reeds:'In or beside tall reeds and other dense wetland plants.',
+  'Open air':'Flying in clear space above the ground or water, away from cover.',
+  Mudflat:'On a broad stretch of exposed wet mud, often visible at low tide.',
+  Pond:'On or around still water, including fishponds and shallow pools.',
+  Channel:'Along a river, stream, drainage channel or tidal creek.'
+ },
+ Action:{
+  Flitting:'Making short, quick flights from one twig or stem to another.',
+  Insectivore:'Catching insects in flight or taking them from leaves or bark.',
+  Perching:'Resting or watching from a branch, wire, post or other support.',
+  Diving:'Plunging into water or swimming below the surface, disappearing from view.',
+  Picking:'Taking individual morsels with quick pecks at the ground, mud or water surface.',
+  Sweeping:'Swinging the bill from side to side through shallow water or soft mud.',
+  Dabbling:'Feeding at the surface or tipping forwards with the tail up and the rear still visible.',
+  Soaring:'Gliding or circling on outstretched wings with little flapping.',
+  Stalking:'Moving slowly towards prey, often pausing before a sudden strike.'
+ },
+ Mark:{
+  'Eye-ring':'A contrasting ring of colour immediately around the eye. It may have a small gap.',
+  'Throat patch':'A distinct area of colour under the bill or on the front of the neck.',
+  Crest:'Feathers on top of the head that form a tuft or point, sometimes raised and sometimes flattened.',
+  'Wing panel':'A broad patch of contrasting colour on the wing. It may be easiest to see in flight.',
+  Cap:'A distinct colour covering the top of the head, like a small hat.',
+  Mask:'A contrasting band across the face that passes through or surrounds the eye.',
+  'Breast band':'A stripe running across the chest, below the throat.',
+  Streaks:'Narrow lines following the feathers, often running down the breast or along the back.',
+  'Wing bars':'One or more narrow stripes across the folded wing, often made by pale feather tips.',
+  Eyebrow:'A stripe above the eye, often extending back towards the neck.',
+  'Contrasting flanks':'The sides of the body below the folded wings differ in colour or pattern from the belly.'
+ }
+}
+const clueDialog=document.getElementById('clueDialog')
+function showClueHelp(i){
+ const [title,options]=entries[i]
+ document.getElementById('clueTitle').textContent=title
+ const list=document.getElementById('clueList')
+ list.replaceChildren()
+ options.forEach(option=>{
+  const term=document.createElement('dt'),text=document.createElement('dd')
+  term.textContent=option
+  text.textContent=clueHelp[title][option]
+  list.append(term,text)
+ })
+ clueDialog.showModal()
+ clueDialog.scrollTop=0
+}
+function clueInfoButton(title,i){
+ return '<button type="button" class="clueInfo" aria-label="Explain '+title+' options" aria-haspopup="dialog" aria-controls="clueDialog" onclick="showClueHelp('+i+')"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9.25"/><path d="M12 11v6"/><circle cx="12" cy="7.5" r="1.15" stroke="none" fill="currentColor"/></svg></button>'
+}
+function controls(){
+ const html=entries.map(([n,opts],i)=>{
+  const sliding=!!labels[i],max=opts.length-1,pos=chosen[i]??max/2
+  const label=sliding?(observedTrait(i)||description(i,pos)+' · unset'):''
+  const slider=sliding?'<input type=range aria-label="'+n+'" aria-valuetext="'+label+'" min=0 max="'+max+'" step="0.01" value="'+pos+'" oninput="slide(this,'+i+')" onchange="finishDrag()">':''
+  const buttons=(labels[i]||opts).map((o,j)=>{
+   const value=sliding?max*j/4:j,active=choices[i].some(v=>bucket(i,v)===j)
+   const art=optionArt[i],name=o==='Cone'?'Conical':o
+   const attrs=art?'aria-label="'+name+'" title="'+name+'" ':''
+   return '<button '+attrs+'aria-pressed="'+active+'" class="'+(active?'on':'')+'" onclick="choose('+i+','+value+')">'+(art?optionIcon(i,j):o)+'</button>'
+  }).join('')
+  const options='<div role="group" data-trait="'+i+'" aria-label="'+n+'" class="'+(sliding?'scale':'tiles'+(optionArt[i]?' illustrated':''))+'">'+buttons+(clueHelp[n]?clueInfoButton(n,i):'')+'</div>'
+  if(clueHelp[n])return '<div class=control><div class=clueHeading>'+n+'</div>'+options+'</div>'
+  if(pairedTraits[i-1])return options
+  if(pairedTraits[i])return '<label for="length'+i+'">'+pairedTraits[i]+'<output id="summary'+i+'">'+pairSummary(i)+'</output></label>'+slider.replace('<input ','<input id="length'+i+'" ')+options
+  return '<div class=control><label>'+n+(sliding?'<output>'+label+'</output>':'')+'</label>'+slider+options+'</div>'
+ })
+ const pair=i=>'<div class="control pairedControl" role="group" aria-label="'+pairedTraits[i]+'">'+html[i]+html[i+1]+'</div>'
+ shape.innerHTML=html[0]+pair(1)+html[3]+pair(4)+html.slice(6,9).join('')
+ context.innerHTML=html.slice(9).join('')
+ arrangeTiles(shape);arrangeTiles(context)
+ paintSwatches()
+}
+const swatchRows=[[9,0,5,6,7,8],[1,2,3,10,4]]
+const colourGroups={Chestnut:'Orange',Pink:'Red'}
+const groupColour=c=>colourGroups[c]||c
+const colourLabels={Orange:'Orange / Chestnut',Red:'Red / Pink',Buff:'Cream / Buff',Green:'Green / Olive'}
+const pickerColours=Object.keys(palette).filter(c=>!colourGroups[c])
+const colourLabel=c=>colourLabels[groupColour(c)]||c
+const colourCode=c=>palette[c]||c
+const rgbOf=c=>colourCode(c).slice(1).match(/../g).map(h=>parseInt(h,16))
+// Oklab distances keep a custom shade separate from its coarse matching family.
+function lab(c){
+ const [r,g,b]=rgbOf(c).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4)
+ const l=Math.cbrt(.41222147*r+.53633254*g+.05144599*b)
+ const m=Math.cbrt(.2119035*r+.68069955*g+.10739696*b)
+ const s=Math.cbrt(.08830246*r+.28171884*g+.6299787*b)
+ return [.21045426*l+.79361779*m-.00407205*s,1.9779985*l-2.4285922*m+.4505937*s,.025904*l+.7827718*m-.8086758*s]
+}
+const families=Object.keys(palette).map(c=>[c,lab(c)])
+function family(c){
+ if(palette[c])return c
+ const t=lab(c)
+ let best=Infinity,name
+ for(let [key,v] of families){
+  const d=v.reduce((acc,x,i)=>acc+((i?1:.7)*(x-t[i]))**2,0)
+  if(d<best){best=d;name=key}
+ }
+ return name
+}
+function paintSwatches(){
+ for(let row=0;row<2;row++){
+  const el=document.getElementById(row?'swBottom':'swTop')
+  if(!el.children.length)el.innerHTML=swatchRows[row].map(i=>'<button type=button data-zone="'+i+'" aria-haspopup="dialog" onclick="pick('+i+')"><span></span></button>').join('')
+  for(let b of el.children){
+   let i=+b.dataset.zone,cs=colors[i]
+   b.classList.toggle('hasColour',cs.length>0)
+   b.setAttribute('aria-label',zones[i]+', '+(cs.join(', ')||'unknown'))
+   b.firstChild.style.background=cs.length===0?'':cs.length===1?colourCode(cs[0]):'linear-gradient(90deg,'+cs.map((c,j)=>colourCode(c)+' '+100*j/cs.length+'% '+100*(j+1)/cs.length+'%').join(',')+')'
+  }
+ }
+}
+// Use a point inside the visible patch, even when its centroid falls outside.
+let targets=[]
+function findTargets(){
+ const sums=zones.map(()=>[0,0,0]),best=zones.map(()=>Infinity)
+ targets=zones.map(()=>null)
+ const step=W===960?2:1
+ for(let y=0;y<H;y+=step)for(let x=0;x<W;x+=step){
+  let a=sums[hit[y*W+x]]
+  if(a){a[0]+=x;a[1]+=y;a[2]++}
+ }
+ for(const a of sums)if(a[2]){a[0]/=a[2];a[1]/=a[2]}
+ for(let y=0;y<H;y+=step)for(let x=0;x<W;x+=step){
+  let k=y*W+x,n=hit[k],a=sums[n]
+  if(!a)continue
+  let d=(a[0]-x)**2+(a[1]-y)**2
+  if(d>=best[n])continue
+  for(let r=2*step;r<=12*step;r+=2*step){
+   if(hit[k-r]!==n||hit[k+r]!==n||hit[k-r*W]!==n||hit[k+r*W]!==n){d+=(14*step-r)**2*5;break}
+  }
+  if(d<best[n]){best[n]=d;targets[n]=[x/W,y/H]}
+ }
+}
+function linkSwatches(){
+ if(!view||!targets.length)return
+ const svg=document.getElementById('leaders'),frame=svg.getBoundingClientRect(),r=bird.getBoundingClientRect()
+ if(!frame.width||!r.width)return
+ // Equal arc lengths on an ellipse keep neighbouring touch targets apart.
+ const rx=frame.width/2-22,ry=frame.height/2-22
+ const arc=[],lines=[],order=[9,1,0,5,6,7,8,4,10,3,2]
+ let length=0
+ for(let j=0;j<=360;j++){
+  const a=Math.PI*(1.035+j/180),x=frame.width/2+rx*Math.cos(a),y=frame.height/2+ry*Math.sin(a)
+  if(j)length+=Math.hypot(x-arc[j-1].x,y-arc[j-1].y)
+  arc.push({x,y,length})
+ }
+ let k=0
+ document.querySelectorAll('.swatches button').forEach(b=>{
+  const n=+b.dataset.zone,t=targets[n],s=length*order.indexOf(n)/order.length
+  k=0
+  while(arc[k].length<s)k++
+  const {x,y}=arc[k]
+  b.style.left=x+'px';b.style.top=y+'px'
+  if(!t)return
+  const u=r.left-frame.left+r.width*(view[0]/960+t[0]*view[2]),v=r.top-frame.top+r.height*(view[1]/570+t[1]*view[2])
+  const frac=3/Math.max(3,Math.hypot(x-u,y-v))
+  const ex=u+(x-u)*frac,ey=v+(y-v)*frac
+  lines.push('<g data-zone="'+n+'"><line x1="'+x+'" y1="'+y+'" x2="'+ex+'" y2="'+ey+'"/><circle cx="'+u+'" cy="'+v+'" r="3"/></g>')
+ })
+ svg.innerHTML=lines.join('')
+}
+let activePatch=0
+function dot(c){return '<span class=dot style="background:'+colourCode(c)+'"></span>'}
+function paintColumns(){return matchMedia('(max-width:480px)').matches?2:3}
+window.addEventListener('resize',()=>{if(picker.open)arrangeRow(paints,paintColumns())})
+function refreshPicker(){
+ const cs=colors[activePatch]
+ const count=c=>frequency[activePatch][c]
+ const order=[...cs.filter(c=>!palette[c]),...pickerColours.sort((a,b)=>count(b)-count(a))]
+ paints.replaceChildren(rgbToggle)
+ for(let c of order){
+  let b=document.createElement('button')
+  b.innerHTML=dot(c)+(palette[c]?colourLabel(c):c+' · '+colourLabel(family(c)))
+  b.className=cs.includes(c)?'on':''
+  b.setAttribute('aria-pressed',String(cs.includes(c)))
+  b.onclick=()=>updatePatch(cs.includes(c)?cs.filter(v=>v!==c):[...cs,c])
+  paints.insertBefore(b,rgbToggle)
+ }
+ arrangeRow(paints,paintColumns())
+}
+function updatePatch(cs){
+ colors[activePatch]=cs
+ refreshPicker();paintSwatches();draw();rank()
+}
+function pick(i){
+ activePatch=i;patch.textContent=zones[i]+' Colour'
+ rgbPanel.hidden=true;rgbToggle.setAttribute('aria-expanded','false')
+ refreshPicker()
+ if(!picker.open)picker.showModal()
+ picker.scrollTop=0
+}
+const wheel=document.getElementById('hues'),spectrumCtx=wheel.getContext('2d',{willReadFrequently:true})
+for(let y=0;y<300;y++){
+ const fill=spectrumCtx.createLinearGradient(.5,0,299.5,0)
+ for(let n=0;n<=6;n++)fill.addColorStop(n/6,'hsl('+60*n+',90%,'+100*y/299+'%)')
+ spectrumCtx.fillStyle=fill;spectrumCtx.fillRect(0,y,300,1)
+}
+let hx=0,hy=0
+function ring(x,y){
+ hx=Math.min(299,Math.max(0,Math.round(x)));hy=Math.min(299,Math.max(0,Math.round(y)))
+ cursorRing.style.left=hx/299*100+'%';cursorRing.style.top=hy/299*100+'%'
+}
+function choosePixel(x,y){
+ ring(x,y)
+ const v=spectrumCtx.getImageData(hx,hy,1,1).data
+ rgbPanel.querySelectorAll('input').forEach((el,i)=>el.value=v[i])
+ rgbChange(true)
+}
+function dragPixel(e){
+ const r=wheel.getBoundingClientRect()
+ choosePixel((e.clientX-r.left)/r.width*299,(e.clientY-r.top)/r.height*299)
+}
+wheel.onpointerdown=e=>{wheel.setPointerCapture(e.pointerId);dragPixel(e)}
+wheel.onpointermove=e=>{if(wheel.hasPointerCapture(e.pointerId))dragPixel(e)}
+wheel.onkeydown=e=>{
+ const d={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key]
+ if(d){e.preventDefault();const step=e.shiftKey?10:1;choosePixel(hx+d[0]*step,hy+d[1]*step)}
+}
+function rgbChange(fromSquare=false){
+ const hex='#'+Array.from(rgbPanel.querySelectorAll('input'),el=>{
+  return Math.max(0,Math.min(255,Math.round(+el.value))).toString(16).padStart(2,'0')
+ }).join('').toUpperCase()
+ if(!fromSquare){
+  const [r,g,b]=rgbOf(hex),hi=Math.max(r,g,b),lo=Math.min(r,g,b),delta=hi-lo
+  let h=!delta?0:hi===r?(g-b)/delta:hi===g?2+(b-r)/delta:4+(r-g)/delta
+  ring((h+6)%6/6*299,(hi+lo)/510*299)
+ }
+ rgbSample.style.background=hex
+ rgbValue.textContent=hex
+ rgbFamily.textContent='Matches as '+colourLabel(family(hex))
+ return hex
+}
+function toggleRGB(){
+ rgbPanel.hidden=!rgbPanel.hidden
+ rgbToggle.setAttribute('aria-expanded',String(!rgbPanel.hidden))
+ if(!rgbPanel.hidden){
+  const current=colors[activePatch],v=rgbOf(current[current.length-1]||'Grey')
+  rgbPanel.querySelectorAll('input').forEach((el,i)=>el.value=v[i])
+  rgbChange()
+  rgbPanel.scrollIntoView({block:'nearest'})
+ }
+}
+function applyRGB(){
+ const hex=rgbChange(true),c=Object.keys(palette).find(k=>palette[k].toUpperCase()===hex)||hex
+ updatePatch([...new Set([...colors[activePatch],c])])
+ toggleRGB();picker.scrollTop=0
+}
+function slide(el,i){
+ choices[i]=[+el.value]
+ chosen[i]=+el.value
+ let text=description(i,chosen[i])
+ el.parentElement.querySelector('output').textContent=pairedTraits[i]?pairSummary(i):text
+ el.setAttribute('aria-valuetext',text)
+ el.parentElement.querySelectorAll('.scale button').forEach(b=>{b.classList.toggle('on',text===b.textContent);b.setAttribute('aria-pressed',String(text===b.textContent))})
+ scheduleDraw()
+}
+function choose(i,j){
+ toggleOption(choices[i],j,v=>bucket(i,v))
+ chosen[i]=choices[i].at(-1)??null
+ const group=document.querySelector('[data-trait="'+i+'"]')
+ group.querySelectorAll('button[aria-pressed]').forEach((button,k)=>{
+  const active=choices[i].some(v=>bucket(i,v)===k)
+  button.classList.toggle('on',active)
+  button.setAttribute('aria-pressed',String(active))
+ })
+ if(labels[i]){
+  const slider=group.parentElement.querySelector('input')
+  slider.value=chosen[i]??+slider.max/2
+  const text=observedTrait(i)||description(i,+slider.value)+' · unset'
+  slider.setAttribute('aria-valuetext',text)
+  group.parentElement.querySelector('output').textContent=pairedTraits[i]?pairSummary(i):text
+ }else if(pairedTraits[i-1])document.getElementById('summary'+(i-1)).textContent=pairSummary(i-1)
+ draw();rank()
+}
+function refreshGuide(button){
+ const icon=button.querySelector('svg')
+ icon.getAnimations?.().forEach(a=>a.cancel())
+ icon.animate?.([{transform:'rotate(0deg)'},{transform:'rotate(360deg)'}],{duration:480,easing:'ease-in-out'})
+ resetAll()
+}
+const art=["<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 48 48\" height=\"48px\" width=\"48px\" fill=\"currentColor\"><path d=\"M16.05,33.25Q16.5,32.8 16.5,32.2t-0.45-1.05T15,30.7t-1.05,0.45T13.5,32.2t0.45,1.05T15,33.7t1.05-0.45Zm0-8.2Q16.5,24.6 16.5,24t-0.45-1.05T15,22.5t-1.05,0.45T13.5,24t0.45,1.05T15,25.5t1.05-0.45Zm0-8.2Q16.5,16.4 16.5,15.8t-0.45-1.05T15,14.3t-1.05,0.45T13.5,15.8t0.45,1.05T15,17.3t1.05-0.45ZM21.6,33.7H33.8v-3H21.6v3Zm0-8.2H33.8v-3H21.6v3Zm0-8.2H33.8v-3H21.6v3ZM9,42q-1.2,0-2.1-0.9T6,39V9Q6,7.8 6.9,6.9T9,6H39q1.2,0 2.1,0.9T42,9V39q0,1.2-0.9,2.1T39,42H9Zm0-3H39V9H9V39ZM9,9V39V9Z\"/></svg>", "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 48 48\" height=\"48px\" width=\"48px\" fill=\"currentColor\"><path d=\"M24,24ZM9,42q-1.2,0-2.1-0.9T6,39V9Q6,7.8 6.9,6.9T9,6H27.25q0,0.64 0,1.39t0,1.61H9V39H39V20.75q0.86,0 1.61,0t1.39,0V39q0,1.2-0.9,2.1T39,42H9Zm3-8.1H36l-7.2-9.6l-6.35,8.35l-4.7-6.2L12,33.9ZM34.65,17.75V13.4h-4.4v-3h4.4V6h3v4.4H42v3H37.65v4.35h-3Z\"/></svg>", "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 48 48\" height=\"48px\" width=\"48px\" fill=\"currentColor\"><path d=\"M11.6,43.95q2.85,0 4.95-1.55t3.1-4.1t1.97-3.97t3.68-3.58q3.3-2.65 4.75-5.65t1.45-7.3q0-6-3.8-9.83T17.9,4.15q-5.9,0-9.78,3.67T4,17.2H7q0.25-4.4 3.28-7.22T17.9,7.15q4.5,0 7.55,3.08T28.5,17.8q0,3.6-1.4,6.23T22.45,29.1q-1.95,1.45-3.13,3.15t-2.23,4.2q-0.85,2.1-2.23,3.3t-3.27,1.2q-1.75,0-3.03-1.2T7.05,36.8h-3q0.25,3 2.4,5.08t5.15,2.08ZM21.2,21.1q1.35-1.35 1.35-3.3T21.2,14.45t-3.3-1.4t-3.35,1.4t-1.4,3.35t1.4,3.3t3.35,1.35t3.3-1.35Zm16.15,7.55L35,26.35q1-1.95 1.5-4.13T37,17.7t-0.5-4.53T35.05,9.05l2.3-2.3q1.3,2.45 1.98,5.17T40,17.65T39.33,23.4t-1.98,5.25Zm5.85,5.7L40.95,32.2q1.9-3.15 2.98-6.8T45,17.8q0-4-1.07-7.67T40.9,3.3l2.25-2.2q2.35,3.6 3.6,7.83T48,17.8q0,4.6-1.25,8.78T43.2,34.35Z\"/></svg>"]
+function fieldToggle(el){
+ const block=el.closest('article').querySelector('.notes')
+ block.hidden=!block.hidden
+ el.setAttribute('aria-expanded',String(!block.hidden))
+}
+function saveBird(i){
+ const n=profiles[i].name
+ seen.has(n)?seen.delete(n):seen.add(n)
+ try{localStorage.ukBirds=JSON.stringify([...seen])}catch{alert('Saved only for this session')}
+ document.querySelectorAll('[data-save="'+i+'"]').forEach(b=>{b.querySelector('span').textContent=seen.has(n)?'★':'☆';b.setAttribute('aria-pressed',seen.has(n))})
+ if(!names.hidden&&areaFilter.value==='saved')catalog()
+}
+function miniature(p){
+ const f=i=>palette[p.c[i][0]]
+ return `<svg aria-hidden="true" viewBox="0 0 120 120" style="width:100%;height:auto"><path d="M5 102Q54 96 116 102" stroke="#758882" stroke-width="4"/><path d="M46 78L41 99H32M61 77L57 100H49" fill="none" stroke="${f(10)}" stroke-width="3"/><path d="M66 64L116 90L111 97L65 77" fill="${f(8)}"/><path d="M21 46Q17 7 52 27L88 76Q36 107 21 46" fill="${f(4)}"/><circle cx="38" cy="40" r="20" fill="${f(0)}"/><path d="M19 41Q36 34 47 53L55 72Q21 78 19 41" fill="${f(3)}"/><path d="M41 48Q66 33 94 78Q38 76 41 48" fill="${f(6)}" stroke="#ffffff42"/><path d="M21 38L3 44L21 46Z" fill="${f(9)}"/><circle cx="30" cy="34" r="4" fill="#111" stroke="white"/></svg>`
+}
+function identity(b,summary=''){
+ const i=lookup.get(b),p=profiles[i]
+ return `<div class=birdHead><button class="thumb save" data-save="${i}" aria-pressed="${seen.has(p.name)}" aria-label="Save ${p.name}" onclick="saveBird(${i})" title="Save bird · schematic colours">${miniature(p)}<span>${seen.has(p.name)?'★':'☆'}</span></button><div class=birdName><h3>${p.name}</h3><i>${b[1]} · ≈ ${p.cm} cm</i>${summary}</div><div class=actions><button title="Notes" aria-label="Notes" aria-expanded=false onclick="fieldToggle(this)">${art[0]}</button><a target=_blank rel=noopener title="RSPB guide" aria-label="RSPB guide" href="https://www.rspb.org.uk/birds-and-wildlife/${p.slug}">${art[1]}</a><a target=_blank rel=noopener title="Calls" aria-label="Calls" href="https://xeno-canto.org/explore?query=${encodeURIComponent(p.name.replace('Pied/White','White'))}">${art[2]}</a></div></div><div class=notes hidden><p>${p.tip}.</p><p class=muted>${[...p.h].map(x=>habitats[x]).join(' · ')}</p><a href="https://www.bto.org/learn/about-birds/birdfacts/${p.slug}" target=_blank>BTO BirdFacts ↗</a></div>`
+}
+function catalog(limit=20){
+ const clean=x=>x.toLowerCase().replace(/[^a-z]/g,'')
+ const a=profiles.filter(p=>(areaFilter.value==='all'||seen.has(p.name))&&(statusFilter.value==='all'||p.s===statusFilter.value||p.s==='e'&&statusFilter.value!=='m')&&[p.name,p.alias].some(x=>clean(x).includes(clean(search.value))))
+ count.textContent=a.length+' of '+profiles.length+' species'
+ library.innerHTML=a.slice(0,limit).map(p=>'<article>'+identity(p.bird)+'</article>').join('')+more(limit,a.length,'catalog')
+}
+const related={
+ 2:[[0,2],[0,4],[0,5],[6,7]],
+ 5:[[0,1],[2,3]],
+ 7:[[1,4],[2,4]],
+ 8:[[1,2],[2,3]],
+ 9:[[1,4],[3,5],[4,5]],
+ 10:[[4,5],[5,6],[4,8]]
+}
+// Symmetric compatibility; no transitive matches between unrelated hues.
+const colourPairs=[['Orange','Brown',.7],['Orange','Buff',.6],['Orange','Red',.5],['Orange','Yellow',.4],['Orange','Grey',.1],['Black','Grey',.65],['White','Grey',.65],['White','Buff',.75],['Brown','Buff',.75],['Brown','Grey',.5],['Brown','Black',.35],['Buff','Yellow',.65],['Buff','Grey',.4],['Yellow','Green',.55],['Brown','Green',.45],['Blue','Purple',.65],['Blue','Green',.4],['Red','Purple',.4],['Grey','Blue',.35],['Black','Blue',.35],['Black','Purple',.35]]
+function colourFit(a,b){
+ a=groupColour(a);b=groupColour(b)
+ if(a===b)return 2
+ return 2*(colourPairs.find(([x,y])=>(x===a&&y===b)||(x===b&&y===a))?.[2]||0)
+}
+function patchFit(a,b){return !b.length?-1:Math.max(0,...a.flatMap(c=>b.map(k=>colourFit(c,k))))}
+function compare(p){
+ const rows=[]
+ function add(label,expected,observed,level,weight){
+  rows.push({label,expected,observed,level:observed==null?'unseen':level,weight})
+ }
+ const fit=lengthFit(p)
+ add('Length',rangeText(p),sizes.length?sizes.map(v=>v+' cm').join(' / '):null,fit.level,sizeWeight)
+ entries.forEach(([n,opts],i)=>{
+  const y=p.t[i],observed=observedTrait(i)||null
+  if(y==null)return add(n,'Unrecorded',observed,'unseen',0)
+  const expected=Array.isArray(y)?(i===11?'Year-round':y.map(j=>opts[j]).join(' / ')):labels[i]&&i!==billIndex?description(i,y):opts[y]
+  const best=Math.max(-1,...choices[i].map(v=>traitScores[i][bucket(i,v)][profileIndex.get(p)]))
+  add(n,expected,observed,['different','close','match'][best]||'unseen',weights[i])
+ })
+ zones.forEach((z,i)=>{
+  let a=colors[i].map(family),b=p.c[i]
+  if(!b.length)return add(z,"Unrecorded",null,"unseen",0)
+  let value=patchFit(a,b)
+  add(z,b.join(' / '),a.length?colors[i].map(c=>palette[c]?colourLabel(c):c+' ('+colourLabel(family(c))+')').join(' / '):null,value===2?'match':value>0?'close':'different',colourWeights[i]);rows[rows.length-1].value=value/2
+ })
+ const counts={match:0,close:0,different:0,unseen:0}
+ let score=0
+ for(const r of rows){
+  counts[r.level]++
+  if(r!==rows[0])score+=r.weight*(r.level==='unseen'?0:r.value??(r.level==='match'?1:r.level==='close'?.5:0))
+ }
+ return {rows,counts,score:combinedScore(fit,score,p)}
+}
+function settingsTable(rows){
+ const order={match:0,close:1,different:2,unseen:3}
+ rows=[...rows].sort((a,b)=>order[a.level]-order[b.level])
+ return '<div class="comparison"><div class="compareHeader"><span>Setting</span><span>Yours</span><span>Bird</span></div>'+rows.map(({label,expected,observed,level},j)=>
+  '<div class="compareLine '+level+'"><div>'+label+'<small>'+({match:'Match',close:'Close',different:'Different',unseen:expected==='Unrecorded'?'Unknown':'Not selected'})[level]+'</small></div><span>'+(observed??'—')+'</span><b>'+expected+'</b></div>').join('')+'</div>'
+}
+function more(limit,n,fn){
+ return limit>=n?'':'<button class=more onclick="'+fn+'('+(limit+20)+')">Show more · '+limit+' of '+n+'</button>'
+}
+// A score of 2 is exact, 1 close, 0 different and -1 unrecorded.
+const traitWeights={
+ Build:1,'Bill vs head':12,'Bill shape':7,Neck:1,'Tail length':1,'Tail tip':6,
+ Legs:2,Feet:1,Wings:6,Habitat:4,'Bird type':8,Season:2
+}
+const weights=entries.map(([name])=>traitWeights[name])
+const bucket=(i,v)=>labels[i]?Math.round(4*v/(entries[i][1].length-1)):v
+// Five slider positions map to three recorded ratios. Keep the UI positions independent.
+const billIndex=entries.findIndex(([name])=>name==='Bill vs head')
+const billBands=[0,0,1,2,2]
+const traitScores=entries.map(([,opts],i)=>(labels[i]||opts).map((_,x)=>
+ Int8Array.from(profiles,p=>{
+  if(p.t[i]==null)return -1
+  if(Array.isArray(p.t[i]))return p.t[i].includes(x)?2:0
+  if(i===billIndex)return 2-Math.abs(billBands[x]-p.t[i])
+  const y=bucket(i,p.t[i])
+  if(x===y)return 2
+  return (labels[i]?Math.abs(x-y)===1:related[i]?.some(pair=>pair.includes(x)&&pair.includes(y)))?1:0
+ })))
+const colourScores=zones.map((_,i)=>Object.fromEntries(Object.keys(palette).map(c=>{
+ return [c,Float64Array.from(profiles,p=>patchFit([c],p.c[i]))]
+})))
+const profileIndex=new Map(profiles.map((p,i)=>[p,i]))
+const ranking=profiles.map((p,i)=>({i,p}))
+let colourInputs,colourKey,rankKey,revision=0
+const byName=new Intl.Collator('en-GB',{sensitivity:'base'})
+function compareRank(a,b){
+ return b.score-a.score||b.match-a.match||a.distance-b.distance||b.p.common-a.p.common
+}
+function scoreBirds(){
+ const values=choices.map((list,i)=>list.map(v=>bucket(i,v)))
+ const key=JSON.stringify(colors)
+ if(key!==colourKey){
+  colourKey=key
+  colourInputs=colors.map((patch,i)=>{
+   if(!patch.length)return null
+   const tables=patch.map(c=>colourScores[i][family(c)])
+   return tables.length===1?tables[0]:tables.reduce((a,b)=>a.map((v,k)=>Math.max(v,b[k])))
+  })
+ }
+ const next=[sizes,...values,key].join('|')
+ if(rankKey===next)return false
+ rankKey=next
+ revision++
+ const clues=[]
+ values.forEach((list,i)=>{
+  if(!list.length)return
+  const best=list.map(v=>traitScores[i][v]).reduce((a,b)=>a.map((v,k)=>Math.max(v,b[k])))
+  clues.push([best,weights[i]])
+ })
+ colourInputs.forEach((table,i)=>{if(table)clues.push([table,colourWeights[i]])})
+ for(const r of ranking){
+  let score=0,match=0,close=0,different=0
+  const fit=lengthFit(r.p)
+  r.distance=fit.distance
+  r.level=fit.level
+  if(r.level==='match')match++
+  else if(r.level==='close')close++
+  else if(r.level==='different')different++
+  for(let j=0;j<clues.length;j++){
+   const c=clues[j],v=c[0][r.i]
+   if(v===2){match++;score+=2*c[1]}
+   else if(v>0){close++;score+=v*c[1]}
+   else if(v===0)different++
+  }
+  r.score=2*combinedScore(fit,score/2,r.p);r.match=match;r.close=close;r.different=different
+ }
+ ranking.sort((a,b)=>compareRank(a,b)||byName.compare(a.p.bird[4],b.p.bird[4]))
+ return true
+}
+const frequency=colourScores.map(table=>Object.fromEntries(Object.entries(table).map(([c,s])=>[c,s.reduce((n,v)=>n+(v===2),0)])))
+// Reuse recent cards and their image elements. Native lazy loading and HTTP caching still apply.
+const cardCache=new Map()
+function updateTable(card){
+ if(card.table.hidden||card.version===revision)return
+ const html=settingsTable(compare(card.p).rows)
+ if(card.lastHTML!==html){card.table.innerHTML=html;card.lastHTML=html}
+ card.version=revision
+}
+function getCard(r){
+ const {p,i}=r
+ let card=cardCache.get(i)
+ if(card)cardCache.delete(i)
+ else{
+  const el=document.createElement('article')
+  const bars=p.c.map((cs,j)=>{
+   const label=zones[j]+' · '+(cs.join(' / ')||'Unknown')
+   const bands=cs.map(c=>'<i style="background:'+palette[c]+'"></i>').join('')
+   return '<span role="img" aria-label="'+label+'" title="'+label+'">'+bands+'</span>'
+  }).join('')
+  const summary='<button class=tally title="All settings" aria-expanded=false aria-controls="settings-'+i+'"><span class=match></span><span class=close></span><span class=different></span></button>'
+  el.innerHTML='<div class=row><small>'+rangeText(p)+'</small><div class=bar>'+bars+'</div></div>'+identity(p.bird,summary)+
+   '<div class=tableSlot id="settings-'+i+'" hidden></div>'
+  card={p,el,summary:el.querySelector('.tally'),table:el.querySelector('.tableSlot'),counts:el.querySelectorAll('.tally span'),length:el.querySelector('small')}
+  card.summary.addEventListener('click',()=>{
+   card.table.hidden=!card.table.hidden
+   card.summary.setAttribute('aria-expanded',String(!card.table.hidden))
+   updateTable(card)
+  })
+ }
+ cardCache.set(i,card)
+ if(card.length.className!==r.level)card.length.className=r.level
+ for(const [j,name] of ['match','close','different'].entries()){
+  if(card[name]!==r[name]){
+   card[name]=r[name]
+   card.counts[j].innerHTML='<b>'+r[name]+'</b> '+name
+  }
+ }
+ updateTable(card)
+ return card.el
+}
+let renderedLimit=0,renderedCount=0,lastRank=-Infinity,rankTimer=0
+function queueRank(){
+ if(rankTimer)return
+ const delay=100-(performance.now()-lastRank)
+ if(delay<=0)rank()
+ else rankTimer=setTimeout(()=>rank(),delay)
+}
+function rank(limit=20){
+ clearTimeout(rankTimer);rankTimer=0
+ lastRank=performance.now()
+ const active=lengthCm!=null||chosen.some(x=>x!=null)||colors.some(c=>c.length)
+ if(!active){
+  results.replaceChildren()
+  liveBird.hidden=true
+  liveBird.textContent=''
+  heading.textContent='No settings selected'
+  heading.nextElementSibling.hidden=true
+  renderedLimit=0
+  rankKey=null
+  return
+ }
+ const changed=scoreBirds()
+ if(!changed&&limit===renderedLimit)return
+ const matches=ranking.filter(r=>r.score>0)
+ const count=matches.length
+ const title=count?'Closest matches':'No matching birds'
+ if(heading.textContent!==title)heading.textContent=title
+ const label=count+' of '+ranking.length+' profiles'
+ const counter=heading.nextElementSibling
+ if(counter.textContent!==label)counter.textContent=label
+ counter.hidden=false
+ const top=matches[0]
+ let tied=1
+ while(tied<count&&compareRank(matches[tied],top)===0)tied++
+ const preview=top?top.p.bird[4]+(tied>1?' · +'+(tied-1)+' tied':'')+'  ›':''
+ if(liveBird.textContent!==preview){liveBird.textContent=preview;liveBird.hidden=!preview}
+ const visible=matches.slice(0,limit).map(getCard)
+ const keep=new Set(visible)
+ for(const el of [...results.children]){
+  if(!keep.has(el)&&!el.classList.contains('more'))el.remove()
+ }
+ let cursor=results.firstElementChild
+ for(const el of visible){
+  if(el===cursor)cursor=cursor.nextElementSibling
+  else results.insertBefore(el,cursor)
+ }
+ if(limit!==renderedLimit||count!==renderedCount){
+  renderedCount=count
+  results.querySelector('.more')?.remove()
+  results.insertAdjacentHTML('beforeend',more(limit,count,'rank'))
+  renderedLimit=limit
+ }
+ while(cardCache.size>Math.max(64,limit))cardCache.delete(cardCache.keys().next().value)
+}
+resetAll()
+
+const guideObserver=new ResizeObserver(linkSwatches)
+guideObserver.observe(bird);guideObserver.observe(document.getElementById('leaders'))
+
+// A backdrop click targets the dialog itself. Ignore padding and drags from inside.
+for(const dialog of [photoBox,callBox,picker,clueDialog]){
+ let startedOutside=false
+ function outside(e){
+  const box=dialog.getBoundingClientRect()
+  return e.target===dialog&&(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom)
+ }
+ dialog.addEventListener('pointerdown',e=>{startedOutside=outside(e)})
+ dialog.addEventListener('click',e=>{
+  if(startedOutside&&outside(e))dialog.close()
+  startedOutside=false
+ })
+}
+document.addEventListener('click',e=>{
+ const target=e.target
+ for(const trigger of document.querySelectorAll('article [aria-expanded="true"]')){
+  if(trigger.contains(target))continue
+  const card=trigger.closest('article')
+  const panel=card.querySelector(trigger.classList.contains('tally')?'.tableSlot':'.notes')
+  if(panel&&!panel.contains(target)){
+   panel.hidden=true
+   trigger.setAttribute('aria-expanded','false')
+  }
+ }
+})
+
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{})
+
 </script></html>
